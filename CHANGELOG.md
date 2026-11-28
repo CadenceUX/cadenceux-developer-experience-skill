@@ -2,6 +2,53 @@
 
 Earlier entries are under the skill's previous name, cadenceux-dx.
 
+## [3.1.0] - 2026-11-28
+
+A project's config, a UX review that covers more than the interface, and interface style. Asked
+for by Darrin in the fms-sweep project, where a UX review missed that the dashboard held setup
+steps and left out the Sweep setup.
+
+### Added
+
+- **Project config** (`references/project-config.md`). A project's target clients, design
+  guidelines and interface style are asked once, in one message, and kept in
+  `.cadenceux/config.json`. The guidelines are Apple's, Google's Material or Microsoft's Fluent,
+  chosen per project with no default: a FileMaker web app can run on any client, and most
+  FileMaker projects end up on Windows clients. Never written into `adk.json`, which ADK owns.
+- **UX review** (`references/ux-review.md`), in this order:
+  - information architecture: each screen as status, setup or work
+  - setup and onboarding: every feature has a setup path
+  - the workflow: a choice of the states that make sense, rather than tick boxes that combine
+    into useless states
+  - Nielsen's heuristics, paraphrased
+  - the configured guidelines, checked on their live pages
+  - FileMaker-specific checks
+  - style
+
+  Findings are recorded as decisions in `docs/review-notes.md`. Guideline text is never copied
+  into a CadenceUX skill. The third-party `apple-design` skill is named for Apple's guidelines
+  in depth, pinned and scanned.
+- **Interface style** (`references/interface-style.md`):
+  - the CadenceUX tokens from `cadenceux-keynote`'s deck design, with WCAG contrast calculated
+    for each colour on white and on charcoal
+  - CSS variables with a dark mode, and a FileMaker theme for native layouts
+  - a client's own brand, and the platform default
+
+### Changed
+
+- SKILL.md:
+  - a Project config section
+  - three rows in the decisions table
+  - the Reviewer's UX pass points to the UX review
+  - Requirements: the config file, the guideline sites and `apple-design`
+  - Relationship to other skills: `cadenceux-keynote` and `apple-design`
+- Description and `plugin.json`: config, UX reviews and style.
+- Evals: six new cases and two near misses.
+
+### Verified
+
+- Evals: see `evals/results-2026-11-28-v3.1.0.md`, against the released 3.0.0.
+
 ## [3.0.0] - 2026-11-27
 
 Skill selection and the stack check go back to `fmp-dev-orchestrator`, which is a separate

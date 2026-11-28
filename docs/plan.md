@@ -86,3 +86,40 @@ Three sprints, then Launch:
 
 Launch itself is a set of owner actions (commit, tag, GitHub renames, `versions.json`, the
 marketplace entry, the twins' releases), listed in the sprint log when it's reached.
+
+---
+
+# 3.1.0: project config, a wider UX review, and interface style (planned 2026-11-28)
+
+**Starts at:** sprint planning. Darrin set the need on 28 Nov 2026, in the fms-sweep project:
+- A UX review there missed that the Overview held setup steps and left out the Sweep setup. Darrin caught it.
+- Darrin asked for the review to cover more than the interface: setup and onboarding, where things live, and the workflow.
+- Darrin asked for the Developer to choose Apple, Google or Microsoft design guidelines in a project "config" call.
+- And for a CadenceUX style for interfaces, all as part of the process.
+
+**Goal:** a FileMaker project records its design guidelines, interface style and target clients once. A UX review covers information architecture, setup and onboarding, the workflow and the interface, against those guidelines. The interface can be styled in the CadenceUX look, the client's brand or the platform's default.
+
+## Work
+
+| Piece | Test of done |
+|---|---|
+| A config call, recorded in `.cadenceux/config.json`, with `references/project-config.md` | Asked in one message, with no default guidelines, and written without touching `adk.json` |
+| `references/ux-review.md` | A review finds setup steps on a status screen, and missing setup for a feature. It applies the configured guidelines and records findings as decisions |
+| `references/interface-style.md` | The CadenceUX tokens, with contrast checked, applied as CSS variables and a FileMaker theme. A client's own brand is recorded per project |
+| SKILL.md | The decisions table, Requirements, and the Reviewer's optimisation pass all route there |
+| `fmp-dev-orchestrator` 4.1.0 | Routes UX review, config and style here, and Apple's conventions to the third-party `apple-design` skill, pinned |
+
+## Decisions (Darrin, 2026-11-28)
+
+| Decision | Options considered | Chosen, and why |
+|---|---|---|
+| Where config lives | `.cadenceux/config.json`; keys in `adk.json`; `docs/ux-config.md` | `.cadenceux/config.json`: ADK owns `adk.json` and rewrites it |
+| Default guidelines | From the target clients; always ask; Apple by default | Chosen per project, with no default. FileMaker web apps run on any client, and most FileMaker projects end up on Windows clients |
+| Style | A separate config choice; CadenceUX always; later | A separate choice: guidelines decide behaviour, style decides the look |
+| Evals | Haiku, Sonnet and Opus; Sonnet first | All three models against the released 3.0.0 |
+| Apple's HIG text | Vendor `apple-design`'s pages; use it as a third-party skill; write our own | Use it, pinned, and never copy Apple's text into a CadenceUX skill (see the fms-sweep review notes, 28 Nov 2026) |
+
+## Risks
+
+- Guideline details (button order, capitalisation) are perishable. Paraphrase them, and send the reader to the live sites.
+- The CadenceUX tokens are maintained in `cadenceux-keynote`'s `references/deck-design.md`. They're copied here, so name the maintained home and keep the two in step.

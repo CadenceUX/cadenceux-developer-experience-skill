@@ -4,11 +4,13 @@ description: >-
   Directs agentic Claris FileMaker work, with or without Claris's Agentic Development Kit
   (ADK), with the Developer as Orchestrator: the next stage of each agile sprint (needs
   analysis, sprint planning, solution design, implementation, QA testing, review and optimise,
-  deploy), the thinking hats it calls and the gate it must pass before it moves on or deploys.
-  Guides the decisions around the code: native or web viewer, data access, FileMaker 26.0.3 and
-  earlier, system reviews, linter tests, security and deployment. Use when starting, planning,
-  estimating, handing back, reviewing or deploying FileMaker work, or for any of those
-  decisions. Not for choosing which skill or tool owns a task, or checking the stack is current
+  deploy), the thinking hats it calls and the gate it must pass. Guides the decisions around
+  the code: native or web viewer, data access, FileMaker 26.0.3 and earlier, system reviews,
+  linter tests, security and deployment. Sets up a project's config (target clients; Apple,
+  Google or Microsoft design guidelines; interface style), runs UX reviews beyond the
+  interface, and styles interfaces in the CadenceUX look or a client's brand. Use when
+  starting, configuring, planning, handing back, reviewing, styling or deploying FileMaker
+  work. Not for choosing which skill or tool owns a task, or checking the stack is current
   (fmp-dev-orchestrator does both), or for syntax, plug-in or convention questions.
 license: CC-BY-4.0
 compatibility: >-
@@ -16,7 +18,7 @@ compatibility: >-
   best alongside fmp-dev-orchestrator, which selects the skills and checks the stack.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # CadenceUX Developer Experience
@@ -35,6 +37,9 @@ current, is `fmp-dev-orchestrator`'s job.
 | Skill | `fmp-dev-orchestrator` (recommended) | Which skill or ADK tool owns a task; the stack check | Any |
 | CLI | `claude` | Installing `fmp-dev-orchestrator` from the `cadenceux` marketplace, on the user's yes | Claude Code |
 | API | `github.com` (public, no key) | This skill's update self-check | Any surface that can fetch |
+| Path | `.cadenceux/config.json` in the FileMaker project | The project's target clients, design guidelines and interface style | Any surface with the project's files |
+| API | `developer.apple.com`, `m3.material.io`, `learn.microsoft.com`, `fluent2.microsoft.design`, `nngroup.com` (public, no key) | Checking a guideline on its live page before citing it in a UX review | Any surface that can fetch |
+| Skill | `apple-design` (third-party, optional, `github.com/dickwu/apple-design-skill`) | Apple's guidelines in depth, for projects configured for Apple | Any |
 
 ## Selecting skills and checking the stack
 
@@ -51,6 +56,21 @@ claude plugin install fmp-dev-orchestrator@cadenceux
 Whatever the stage, anything that reads or changes the FileMaker file goes through ADK when
 it's available, never clipboard XML or copy-paste snippets.
 
+## Project config: asked once per project
+
+A project's target clients, design guidelines and interface style are asked once, in one
+message, and kept in `.cadenceux/config.json` in the project. Run the config call at the start
+of a project, before solution design, when that file is missing. Run it again when the
+Developer asks to configure or change the project, and before a UX review or styling work that
+finds no config. Read [references/project-config.md](references/project-config.md) first.
+
+- **Guidelines are the Developer's choice, per project, with no default.** Offer Apple's Human
+  Interface Guidelines, Google's Material Design and Microsoft's Fluent Design. A web app built
+  in FileMaker can run on any client, and most FileMaker projects end up running on Windows
+  clients, so the platform can't be guessed from the Developer's own computer.
+- **Style is a separate choice:** CadenceUX, the client's own brand, or the platform default.
+- **Never write these into `adk.json`,** which ADK owns.
+
 ## Decisions this skill guides
 
 Read the guide before advising. Each one sets out the options, what each costs, and the
@@ -63,6 +83,9 @@ however short the answer:
 | Native layouts, a web viewer app, or both | [native-webviewer-hybrid.md](references/native-webviewer-hybrid.md) | Native first unless a named interaction needs the app; the costs (toolchain, two skill sets for Developer Next, testing on every client) |
 | ExecuteSQL, relationships, the Data API or OData, or native scripts | [data-access.md](references/data-access.md) | The default for the job; each option's cost; never the Data API from inside a FileMaker client |
 | Reviewing an existing system: the questions to ask first | [reviewing-systems.md](references/reviewing-systems.md) | The questions before any reading; why, and what done looks like, first; work on a copy |
+| Project config: target clients, design guidelines, interface style | [project-config.md](references/project-config.md) | Asked in one message; the three guidelines offered with no default; both reasons it can't be guessed (a FileMaker web app can run on any client, and most FileMaker projects end up on Windows clients); saved in `.cadenceux/config.json`, never `adk.json` |
+| UX review: where things live, setup and onboarding, the workflow, then the interface | [ux-review.md](references/ux-review.md) | Which guidelines and style it used, or that no config is set; each screen as status, setup or work; whether every feature has a setup path; findings as decisions in `docs/review-notes.md` |
+| Interface style: CadenceUX, the client's brand, or the platform default | [interface-style.md](references/interface-style.md) | Colours from tokens, never one-off values; the contrast each colour can carry; dark mode; checked on every configured client |
 | Which linter tests to build, and how | [linter-tests.md](references/linter-tests.md) | One written rule per test; a passing and a failing example for each; `advisory.md` rules only raise notes |
 | Security and deployment review | [security-deployment.md](references/security-deployment.md), with the before-deploy gate in [stage-gates.md](references/stage-gates.md) | The security sweep; tested on a copy on each client; a verified backup and a way back; the server version (26.1.1 or later for files ADK reaches); the server itself goes to `cadenceux-fms-security` |
 
@@ -172,7 +195,9 @@ Apply these on every task:
   decision and the reason, and what a script used to do and why it changed. When the reason
   isn't known, ask for it rather than leave it out.
 - **Review in FileMaker terms.** Review and optimise covers the code, the tests and the result,
-  then an optimisation pass on code, UI and UX. Reviewing what the Agent just built is this
+  then an optimisation pass on code, UI and UX. The UX pass is more than the interface: where
+  things live, setup, the workflow, then the look, against the project's config
+  ([references/ux-review.md](references/ux-review.md)). Reviewing what the Agent just built is this
   stage, not a review of an existing system (that one asks its questions first): start on it.
   For a web viewer app, explain the code in idioms the Developer already trusts (a component is
   a layout object, props are script parameters), and list the layouts, fields and scripts it
@@ -208,7 +233,7 @@ End every answer that used this skill with:
 
 `fmp-dev-orchestrator`'s stack check covers this skill. Without it, fetch
 `https://github.com/CadenceUX/cadenceux-developer-experience-skill/raw/main/VERSION` once per
-session and, if it's newer than 3.0.0, start the answer with:
+session and, if it's newer than 3.1.0, start the answer with:
 
 > ⚠️ **Skill update available:** this skill is v[installed]; v[latest] is at
 > https://github.com/CadenceUX/cadenceux-developer-experience-skill/releases
@@ -231,6 +256,12 @@ Skip silently if the fetch fails.
   so change them here first. The rest of the class's vocabulary (knowledge delegation, agentic
   time) is maintained in the posts and the deck; when it changes, update
   `working-agentically.md` to match.
+- **`cadenceux-keynote`** is the maintained home of the CadenceUX colours and type
+  (`references/deck-design.md`). `interface-style.md` copies them for interfaces: change them
+  there first, then here.
+- **`apple-design`** (third-party, MIT, `github.com/dickwu/apple-design-skill`) holds Apple's
+  guideline pages for reviews in depth. Use it alongside `ux-review.md`, pinned and scanned
+  (`cadenceux-github`), and never copy its pages into a CadenceUX skill: they're Apple's text.
 - Every routed skill owns its own answers. When this skill and an owning skill disagree, the
   owning skill wins for its topic.
 

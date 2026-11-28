@@ -56,6 +56,28 @@ Orchestrator and the hats called at each stage are CadenceUX's own.
 **Selecting skills and checking the stack** are `fmp-dev-orchestrator`'s job. This skill hands
 over to it whenever a stage needs a skill or tool, and gives its install line if it's missing.
 
+**Configures a project once.** Its target clients, its design guidelines (Apple's Human
+Interface Guidelines, Google's Material Design or Microsoft's Fluent Design, chosen per project
+with no default) and its interface style (CadenceUX, the client's own brand, or the platform
+default) are asked in one message and kept in `.cadenceux/config.json`. A FileMaker web app can
+run on any client, and most FileMaker projects end up on Windows clients, so nothing is assumed
+from the computer it's built on.
+
+**Reviews the UX, not just the interface.** In this order:
+1. where things live: each screen as status, setup or work
+2. setup and onboarding: every feature has a setup path
+3. the workflow
+4. Nielsen's usability heuristics
+5. the configured guidelines
+6. FileMaker-specific checks
+7. the look
+
+Findings go to `docs/review-notes.md` as decisions for you.
+
+**Styles the interface** in the CadenceUX look or a client's brand: colour tokens with their
+contrast checked, CSS variables with a dark mode for web viewer apps, and a theme for native
+layouts.
+
 **Guides the decisions:**
 
 - FileMaker 26.0.3 and earlier: what extra code a job needs, and when to upgrade

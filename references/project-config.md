@@ -1,0 +1,94 @@
+# Project config: the choices a project makes once
+
+A FileMaker project makes a few choices that every later stage depends on: which clients it runs
+on, whose design guidelines its interface follows, and how it looks. Asked once and written down,
+they stop each review and each build from guessing. Guessing is how a review ends up applying
+Apple's guidelines to a solution that runs on Windows.
+
+## Contents
+- When to run it
+- The questions, in one message
+- The file
+- Reading it later
+- What not to do
+
+## When to run it
+
+- At the start of a FileMaker project, before solution design, when `.cadenceux/config.json`
+  doesn't exist in the project folder.
+- When the Developer asks to configure the project, or to change a choice.
+- Before a UX review or styling work, if the file is missing. Say it's missing in a line, and run
+  this rather than assuming a platform.
+
+## The questions, in one message
+
+Ask them together. Decisions are the critical path, and one question per step wastes the
+Developer's time.
+
+1. **Target clients:** FileMaker Pro on macOS, FileMaker Pro on Windows, FileMaker Go,
+   WebDirect, web viewer apps inside FileMaker, or the Data API from another app. This decides
+   where QA testing happens, and which platform conventions apply.
+2. **Design guidelines:** Apple's Human Interface Guidelines, Google's Material Design, or
+   Microsoft's Fluent Design.
+   - **Offer all three with no default.** It's the Developer's choice, per project.
+   - **Say why it can't be guessed:** a web app built in FileMaker can run on any client, and
+     most FileMaker projects end up running on Windows clients, even when they're built on a
+     Mac.
+   - **Name the usual fit, as information, not a choice:** Apple suits Mac-only solutions, Fluent
+     suits Windows, and Material suits a web app that has to feel at home in a browser.
+3. **Interface style:**
+   - **CadenceUX:** the CadenceUX look (`interface-style.md`).
+   - **The client's own brand:** ask where its colours, type and logo are kept.
+   - **The platform default:** the guidelines' own look, and FileMaker's built-in themes for
+     native layouts.
+
+   Guidelines decide how the interface behaves; style decides how it looks. A client project can
+   follow Fluent in the client's brand.
+4. **Who chose, and when:** recorded with the answers, so Developer Next can see whose decision
+   it was.
+
+## The file
+
+`.cadenceux/config.json` in the project root, committed with the project. It's CadenceUX's own
+file:
+
+- **Never put these choices in `adk.json`.** ADK owns that file and rewrites it.
+- Show the file to the Developer before writing it.
+- Never overwrite an existing choice without saying what changes.
+
+```json
+{
+  "version": 1,
+  "clients": ["fmp-windows", "fmp-macos", "webviewer"],
+  "guidelines": "microsoft",
+  "style": "client",
+  "styleSource": "docs/brand.md",
+  "decidedBy": "Developer name",
+  "decided": "2026-11-28",
+  "notes": "Web viewer app for bookings; staff use Windows laptops."
+}
+```
+
+| Key | Values |
+|---|---|
+| `clients` | Any of `fmp-macos`, `fmp-windows`, `go`, `webdirect`, `webviewer`, `data-api` |
+| `guidelines` | `apple`, `google` or `microsoft` |
+| `style` | `cadenceux`, `client` or `platform` |
+| `styleSource` | With `client`: where the brand's colours, type and logo live in the project |
+
+## Reading it later
+
+- **Architect (solution design):** it's an input. The design records which guidelines and style
+  it follows.
+- **Developer role:** builds to it. A web viewer app takes its colours from the style's tokens,
+  and native layouts use a theme named for the style.
+- **Tester (QA testing):** tests on every client in `clients`, not only the one the Developer
+  builds on.
+- **Reviewer:** the UX review (`ux-review.md`) checks against the configured guidelines and
+  style, and says which it used.
+
+## What not to do
+
+- Don't default the guidelines to the Developer's own computer.
+- Don't ask the questions one at a time across a session.
+- Don't treat a missing config as permission to assume. Say it's missing, then ask.

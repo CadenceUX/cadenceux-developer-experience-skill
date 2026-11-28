@@ -3,6 +3,57 @@
 Newest first. Every sprint starts by reading `docs/plan.md` and this file.
 From sprint 3 the model changed; read sprint 3 and the CHANGELOG before the plan's goals.
 
+## Sprint 4, 2026-11-28: project config, a wider UX review, interface style (started from: sprint planning)
+
+Read `docs/plan.md` (its 3.1.0 section) and this entry before the next sprint.
+
+### Build hand-back
+
+**Done:**
+- `references/project-config.md`, `references/ux-review.md` and `references/interface-style.md`.
+- SKILL.md routes to all three:
+  - a Project config section
+  - three decision rows
+  - the Reviewer's UX pass
+  - Requirements
+  - relationships with `cadenceux-keynote` and `apple-design`
+- Description (967 characters), README, `plugin.json`, CHANGELOG and VERSION at 3.1.0.
+- `fmp-dev-orchestrator` 4.1.0, in its own repo:
+  - routes config, UX reviews and style here, and Apple's guidelines in depth to `apple-design`
+  - a rule for installing third-party skills
+  - its stack check reports a project's `.cadenceux/config.json`
+
+**Why:** Darrin asked for this in the fms-sweep project on 28 Nov 2026. A UX review there missed that the dashboard held setup steps and left out the Sweep setup, so a review has to cover more than the interface. Darrin wanted the design guidelines chosen per project in a config call, and a CadenceUX style for interfaces. Darrin's decisions are in `docs/plan.md`.
+
+**Facts:**
+- The validator is clean on both skills.
+- The CadenceUX colours come from `cadenceux-keynote`'s deck design. Every contrast figure was calculated (WCAG 2), not recalled.
+- Evals are in `evals/results-2026-11-28-v3.1.0.md`:
+  - the released 3.0.0 on Sonnet as the baseline, launched before any edit
+  - six new cases on Haiku, Sonnet and Opus
+  - a separate Opus grader quoting evidence
+  - after round 1, two gaps fixed in `ux-review.md` and one in SKILL.md, then the failed and partial runs repeated
+
+**Not verified:**
+- Trigger tuning with `run_loop.py`: the near misses weren't measured.
+- The other 28 cases weren't re-run. The changes add sections, and change no stage, hat or gate.
+- `fmp-dev-orchestrator`'s new case wasn't run.
+- Nothing was installed. Nothing is committed, tagged or published.
+
+**Caution:**
+- **Perishable guideline details.** The capitalisation and button order examples in `ux-review.md` change between releases. The guide says to check the live page before citing one.
+- **Copied tokens.** `interface-style.md` copies the CadenceUX tokens. Change `cadenceux-keynote` first, then here.
+- **Fonts.** The font fallback for Windows clients (Segoe UI) is a recommendation, not tested on a Windows client.
+
+**Feelings:**
+- A Developer is asked three config questions at the start of a project.
+- UX reviews now open with what each screen is for.
+- The stack check says when a project has no config.
+
+**Process:**
+- **Gate claimed:** implementation.
+- **Next:** QA testing as a separate pass. Install the two skills locally, run the config call on a real project (fms-sweep), and review its dashboard with the new guide. Then Darrin's review, and the release steps (commit, tag, archives, `versions.json`, the marketplace).
+
 ## Sprint 3, 2026-11-27: rework to the twelve-hats model (started from: needs analysis)
 
 ### Build hand-back

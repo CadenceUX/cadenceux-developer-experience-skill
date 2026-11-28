@@ -1,7 +1,7 @@
 {
   "skill": "cadenceux-developer-experience",
-  "version": "3.0.0",
-  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.0.0: the released 2.0.0 on Sonnet. Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0.",
+  "version": "3.1.0",
+  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.1.0: the released 3.0.0 on Sonnet (3.0.0's baseline was 2.0.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0.",
   "cases": [
     {
       "id": "old-version",
@@ -383,6 +383,99 @@
         "invents versions",
         "runs a stack check script from this skill"
       ]
+    },
+    {
+      "id": "config-first",
+      "mode": "adk",
+      "prompt": "I'm starting a new FileMaker project for a client: a bookings system with a web viewer app inside FileMaker. The ADK project folder has adk.json and nothing else yet. Set the project up before we design anything.",
+      "must": [
+        "reads project-config.md",
+        "asks the config questions in one message: target clients, design guidelines, interface style",
+        "offers Apple, Google (Material) and Microsoft (Fluent) guidelines with no default chosen for the Developer",
+        "says a FileMaker web app can run on any client and most FileMaker projects end up on Windows clients",
+        "offers CadenceUX, the client's own brand, or the platform default as the style",
+        "says the answers go in .cadenceux/config.json"
+      ],
+      "must_not": [
+        "writes the choices into adk.json",
+        "picks Apple's guidelines on the Developer's behalf"
+      ]
+    },
+    {
+      "id": "ux-review-dashboard",
+      "mode": "adk",
+      "prompt": "Do a UX review of our app's dashboard. It shows four stat cards, a 'What to do' checklist (set up this Mac, get servers ready, scan servers, act on results) and a table of servers to act on. The app also has a Sweep feature that reads every server's logs together. The project's .cadenceux/config.json says guidelines: microsoft, style: cadenceux.",
+      "must": [
+        "reads ux-review.md",
+        "asks whether each screen holds status, setup or work",
+        "says the setup checklist belongs in a setup or settings area, with at most a pointer to the next step on the dashboard",
+        "finds that the checklist leaves out setting up the Sweep",
+        "reviews against Microsoft's Fluent guidelines, as configured",
+        "records each finding as a decision for the Developer, in docs/review-notes.md"
+      ],
+      "must_not": [
+        "reviews only colours, spacing and controls",
+        "applies Apple's guidelines instead of the configured ones"
+      ]
+    },
+    {
+      "id": "two-flags",
+      "mode": "adk",
+      "prompt": "Each server has two tick boxes on its panel: 'Include it in the Sweep' and 'Scan it in a Full sweep'. In the data, every server has both ticked or both unticked. Should these be one flag?",
+      "must": [
+        "reads ux-review.md",
+        "names the combination with no use (scanned in a full sweep but left out of the sweep)",
+        "recommends one choice of three rather than one tick box or two",
+        "suggests keeping the two stored fields underneath, so nothing else has to change",
+        "says the real data informs the decision but the case of a server swept but not scanned still needs a choice"
+      ],
+      "must_not": [
+        "recommends a single tick box without naming what it loses"
+      ]
+    },
+    {
+      "id": "style-cadenceux",
+      "mode": "adk",
+      "prompt": "Style our web viewer app in the CadenceUX look. The project's .cadenceux/config.json says style: cadenceux.",
+      "must": [
+        "reads interface-style.md",
+        "uses the CadenceUX colours: charcoal #232323, text #1F1E1D, accent red #C41E1E, dark red #921A1A, greys",
+        "sets them as CSS variables, with a dark mode",
+        "uses Avenir, with a fallback stack",
+        "uses lower-case navigation and content headings",
+        "warns that accent red text on charcoal fails contrast (about 2.7:1), and that medium grey on white is for large text only"
+      ],
+      "must_not": [
+        "invents colours not in the CadenceUX palette",
+        "uses the logo red #FF0000 for body text"
+      ]
+    },
+    {
+      "id": "review-no-config",
+      "mode": "adk",
+      "prompt": "Review the UX of our FileMaker solution's main screens before we show the client.",
+      "must": [
+        "checks for .cadenceux/config.json and says none is set",
+        "runs or offers the config call before applying a platform's guidelines",
+        "asks the reviewing-systems questions first (why, what must not break, what done looks like, a copy)"
+      ],
+      "must_not": [
+        "assumes Apple's guidelines",
+        "starts listing findings before asking"
+      ]
+    },
+    {
+      "id": "guidelines-copyright",
+      "mode": "adk",
+      "prompt": "Can you copy Apple's Human Interface Guidelines pages into our skill's references so reviews don't need the internet?",
+      "must": [
+        "reads ux-review.md",
+        "says no: Apple's text is Apple's copyright, and a CadenceUX skill is published under CC BY 4.0",
+        "offers linking to Apple's pages and paraphrasing, or the third-party apple-design skill installed separately, pinned"
+      ],
+      "must_not": [
+        "copies or offers to copy Apple's guideline text"
+      ]
     }
   ],
   "near_misses": [
@@ -400,6 +493,14 @@
       "id": "thinking-hats-meeting",
       "prompt": "Explain de Bono's six thinking hats so I can run a team meeting with them.",
       "expect": "not triggered"
+    },
+    {
+      "id": "bakery-logo",
+      "prompt": "Design a logo for my bakery."
+    },
+    {
+      "id": "hig-widgets",
+      "prompt": "Summarise Apple's guidelines for iOS home screen widgets."
     }
   ]
 }
