@@ -9,6 +9,7 @@ Apple's guidelines to a solution that runs on Windows.
 - When to run it
 - The questions, in one message
 - The file
+- The project's own instructions
 - Reading it later
 - What not to do
 
@@ -28,6 +29,10 @@ Developer's time.
 1. **Target clients:** FileMaker Pro on macOS, FileMaker Pro on Windows, FileMaker Go,
    WebDirect, web viewer apps inside FileMaker, or the Data API from another app. This decides
    where QA testing happens, and which platform conventions apply.
+   - **A web viewer app runs inside a FileMaker client.** When web viewer apps are chosen, ask
+     in the same message which clients host them, and record those too. A list that holds
+     only `webviewer` doesn't say where to test: FileMaker on Windows draws a web viewer with a
+     different engine, and fonts and shortcuts differ.
 2. **Design guidelines:** Apple's Human Interface Guidelines, Google's Material Design, or
    Microsoft's Fluent Design.
    - **Offer all three with no default.** It's the Developer's choice, per project.
@@ -71,10 +76,36 @@ file:
 
 | Key | Values |
 |---|---|
-| `clients` | Any of `fmp-macos`, `fmp-windows`, `go`, `webdirect`, `webviewer`, `data-api` |
+| `clients` | Any of `fmp-macos`, `fmp-windows`, `go`, `webdirect`, `webviewer`, `data-api`. With `webviewer`, at least one host: `fmp-macos`, `fmp-windows`, `go` or `webdirect` |
 | `guidelines` | `apple`, `google` or `microsoft` |
 | `style` | `cadenceux`, `client` or `platform` |
 | `styleSource` | With `client`: where the brand's colours, type and logo live in the project |
+
+## The project's own instructions
+
+Once the config is written, offer to add a short section to the project's agent instructions
+(`AGENTS.md`, or `CLAUDE.md` where the project uses that), naming when to load this skill and
+`fmp-dev-orchestrator`.
+
+- **Why:** some models rarely load a skill from its description alone. In QA testing on
+  2026-11-28, Haiku loaded this skill for 3 of 30 requests it covers, and two rewordings of the
+  description didn't change that. Project instructions are read in every session, by every model.
+- **With the Developer's yes,** after showing the text. Never without it: it changes a file
+  every session reads.
+- **Outside any block another tool manages.** ADK keeps its own block between
+  `<!-- BEGIN:filemaker-agent-rules ... -->` and `<!-- END:filemaker-agent-rules -->`, and
+  rewrites it on `adk update`. Add the section after that block, never inside it.
+- **Once.** If the section is there already, leave it.
+
+```markdown
+## CadenceUX skills
+
+- Planning, sprint plans, hand-backs, QA testing, reviews, UX reviews, interface style and
+  deploys: load `cadenceux-developer-experience` first. This project's clients, design
+  guidelines and style are in `.cadenceux/config.json`.
+- Which skill or tool handles a FileMaker task, and whether the stack is current: load
+  `fmp-dev-orchestrator`.
+```
 
 ## Reading it later
 

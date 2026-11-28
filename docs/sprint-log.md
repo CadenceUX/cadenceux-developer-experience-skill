@@ -3,6 +3,34 @@
 Newest first. Every sprint starts by reading `docs/plan.md` and this file.
 From sprint 3 the model changed; read sprint 3 and the CHANGELOG before the plan's goals.
 
+## Sprint 5, 2026-11-28: QA testing, then the fixes it sent back (started from: QA testing)
+
+**Done:** QA testing of 3.1.0 with `fmp-dev-orchestrator` 4.1.0 (`docs/test-report-2026-11-28-v3.1.0.md`),
+a trigger measurement on Haiku and Sonnet, and the three fixes QA testing sent back, made in
+3.1.0 because it hadn't shipped (GitHub's `main` still reads 3.0.0).
+
+**Changed, and why:**
+- `project-config.md` and SKILL.md: the config call asks for a web viewer app's host clients,
+  because the live config call recorded only `webviewer`, which doesn't say where to test.
+- `project-config.md` and SKILL.md: the config call offers a section in the project's
+  `AGENTS.md` or `CLAUDE.md`, outside ADK's block, on the Developer's yes. Considered: rewording
+  the description. Measured two rewrites on Haiku: 7 and 6 of 42 against 6 of 42, with Sonnet
+  at 40 of 40 on the current wording. So the wording stays, and project instructions carry the
+  hint, since every model reads them every session.
+- evals: `config-webviewer-host`, `config-instructions`; `config-first` checks the host
+  question; `two-flags` names FileMaker.
+
+**Facts:** the trigger measurement ran in clean `claude -p` sessions with the neighbouring
+CadenceUX skills and ADK's plugin loaded (method and table in the test report). Not verified
+yet: the new cases, and Opus (the CLI here is too old for Opus 5.5).
+
+**Caution:** the instructions section is only as good as the project keeping it. If ADK ever
+manages the whole of `AGENTS.md`, the section needs another home.
+
+**Process:** gate claimed: implementation, for the fixes. Next: the new cases, then review.
+Waiting on: the Developer's yes to add the section to fms-sweep's AGENTS.md, and to add
+`fmp-macos` to its config as the web viewer's host.
+
 ## Sprint 4, 2026-11-28: project config, a wider UX review, interface style (started from: sprint planning)
 
 Read `docs/plan.md` (its 3.1.0 section) and this entry before the next sprint.

@@ -69,7 +69,11 @@ finds no config. Read [references/project-config.md](references/project-config.m
   in FileMaker can run on any client, and most FileMaker projects end up running on Windows
   clients, so the platform can't be guessed from the Developer's own computer.
 - **Style is a separate choice:** CadenceUX, the client's own brand, or the platform default.
+- **A web viewer app needs its host clients too,** so QA testing knows where to test.
 - **Never write these into `adk.json`,** which ADK owns.
+- **Then offer a section in the project's own instructions** (`AGENTS.md` or `CLAUDE.md`)
+  naming when to load this skill and `fmp-dev-orchestrator`, outside ADK's block, on the
+  Developer's yes. Some models rarely load a skill from its description alone.
 
 ## Decisions this skill guides
 
@@ -83,7 +87,7 @@ however short the answer:
 | Native layouts, a web viewer app, or both | [native-webviewer-hybrid.md](references/native-webviewer-hybrid.md) | Native first unless a named interaction needs the app; the costs (toolchain, two skill sets for Developer Next, testing on every client) |
 | ExecuteSQL, relationships, the Data API or OData, or native scripts | [data-access.md](references/data-access.md) | The default for the job; each option's cost; never the Data API from inside a FileMaker client |
 | Reviewing an existing system: the questions to ask first | [reviewing-systems.md](references/reviewing-systems.md) | The questions before any reading; why, and what done looks like, first; work on a copy |
-| Project config: target clients, design guidelines, interface style | [project-config.md](references/project-config.md) | Asked in one message; the three guidelines offered with no default; both reasons it can't be guessed (a FileMaker web app can run on any client, and most FileMaker projects end up on Windows clients); saved in `.cadenceux/config.json`, never `adk.json` |
+| Project config: target clients, design guidelines, interface style | [project-config.md](references/project-config.md) | Asked in one message; the three guidelines offered with no default; both reasons it can't be guessed (a FileMaker web app can run on any client, and most FileMaker projects end up on Windows clients); the host clients for a web viewer app; saved in `.cadenceux/config.json`, never `adk.json`; then the offer of a section in the project's own instructions |
 | UX review: where things live, setup and onboarding, the workflow, then the interface | [ux-review.md](references/ux-review.md) | Which guidelines and style it used, or that no config is set; each screen as status, setup or work; whether every feature has a setup path; findings as decisions in `docs/review-notes.md` |
 | Interface style: CadenceUX, the client's brand, or the platform default | [interface-style.md](references/interface-style.md) | Colours from tokens, never one-off values; the contrast each colour can carry; dark mode; checked on every configured client |
 | Which linter tests to build, and how | [linter-tests.md](references/linter-tests.md) | One written rule per test; a passing and a failing example for each; `advisory.md` rules only raise notes |

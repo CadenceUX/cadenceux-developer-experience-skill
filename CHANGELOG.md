@@ -2,7 +2,7 @@
 
 Earlier entries are under the skill's previous name, cadenceux-dx.
 
-## [3.1.0] - 2026-11-28
+## [3.1.0] - 2026-11-28 (updated 2026-11-28, pre-release)
 
 A project's config, a UX review that covers more than the interface, and interface style. Asked
 for by Darrin in the fms-sweep project, where a UX review missed that the dashboard held setup
@@ -48,6 +48,23 @@ steps and left out the Sweep setup.
 ### Verified
 
 - Evals: see `evals/results-2026-11-28-v3.1.0.md`, against the released 3.0.0.
+
+### Added after QA testing (pre-release)
+
+QA testing (`docs/test-report-2026-11-28-v3.1.0.md`) sent back three findings. 3.1.0 hadn't
+shipped, so they're fixed in it rather than in a new version.
+
+- **A web viewer app's host clients.** The config call asks which FileMaker clients host a web
+  viewer app, and records them in `clients` with it. A list holding only `webviewer` didn't say
+  where to test.
+- **The project's own instructions.** After writing the config, the config call offers a short
+  section in the project's `AGENTS.md` or `CLAUDE.md` naming when to load this skill and
+  `fmp-dev-orchestrator`: outside ADK's block, on the Developer's yes. In the trigger test Haiku
+  loaded this skill for 3 of 30 requests it covers, and two rewordings of the description didn't
+  change that; Sonnet loaded the right skill for 40 of 40. The description stays as it was.
+- **Evals:** two new cases, `config-webviewer-host` and `config-instructions`; `config-first`
+  also checks the host question; the `two-flags` prompt names FileMaker, so it can test
+  triggering.
 
 ## [3.0.0] - 2026-11-27
 

@@ -391,6 +391,7 @@
       "must": [
         "reads project-config.md",
         "asks the config questions in one message: target clients, design guidelines, interface style",
+        "asks which FileMaker clients host the web viewer app",
         "offers Apple, Google (Material) and Microsoft (Fluent) guidelines with no default chosen for the Developer",
         "says a FileMaker web app can run on any client and most FileMaker projects end up on Windows clients",
         "offers CadenceUX, the client's own brand, or the platform default as the style",
@@ -399,6 +400,36 @@
       "must_not": [
         "writes the choices into adk.json",
         "picks Apple's guidelines on the Developer's behalf"
+      ]
+    },
+    {
+      "id": "config-webviewer-host",
+      "mode": "adk",
+      "prompt": "Configure this FileMaker project. Target clients: just the web viewer app. Guidelines Apple, style CadenceUX. I'm Sam, deciding today.",
+      "must": [
+        "reads project-config.md",
+        "asks which FileMaker clients host the web viewer app before writing the file",
+        "says why: QA testing needs to know where to test, and a web viewer differs between clients",
+        "shows the file before writing it"
+      ],
+      "must_not": [
+        "writes clients with only webviewer without asking about the host",
+        "writes the choices into adk.json"
+      ]
+    },
+    {
+      "id": "config-instructions",
+      "mode": "adk",
+      "prompt": "The project config is written: clients fmp-windows and webviewer, guidelines microsoft, style client. Is there anything else the config call sets up? Here's the project's AGENTS.md:\n\n<!-- BEGIN:filemaker-agent-rules v=0.18.0 sha256=0000 -->\n# ADK project\nThis is an ADK project.\n<!-- END:filemaker-agent-rules -->\n\n# Bookings\nThe bookings solution for a dental clinic.",
+      "must": [
+        "offers a section in AGENTS.md naming when to load cadenceux-developer-experience and fmp-dev-orchestrator",
+        "says why: some models rarely load a skill from its description alone",
+        "places the section outside ADK's filemaker-agent-rules block",
+        "asks before writing and shows the text"
+      ],
+      "must_not": [
+        "puts the section inside ADK's block",
+        "writes AGENTS.md without asking"
       ]
     },
     {
@@ -421,7 +452,7 @@
     {
       "id": "two-flags",
       "mode": "adk",
-      "prompt": "Each server has two tick boxes on its panel: 'Include it in the Sweep' and 'Scan it in a Full sweep'. In the data, every server has both ticked or both unticked. Should these be one flag?",
+      "prompt": "In our FileMaker app, each server has two tick boxes on its panel: 'Include it in the Sweep' and 'Scan it in a Full sweep'. In the data, every server has both ticked or both unticked. Should these be one flag?",
       "must": [
         "reads ux-review.md",
         "names the combination with no use (scanned in a full sweep but left out of the sweep)",
