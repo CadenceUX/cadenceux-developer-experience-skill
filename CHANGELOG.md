@@ -2,7 +2,19 @@
 
 Earlier entries are under the skill's previous name, cadenceux-dx.
 
-## [3.1.0] - 2026-11-28 (updated 2026-11-29, pre-release)
+## [3.1.0] - 2026-11-28 (updated 2026-12-04)
+
+### Added on 2026-12-04: ADK 0.18.0 and FileMaker 26.1.1
+
+- `native-webviewer-hybrid.md`: starting a web viewer app from a published starter app
+  (`adk app add --template crm`, with a locale suffix for another language), and why a starter
+  app shortens the build but not the native-or-web decision.
+- `security-deployment.md`: ADK 0.18's multi-file access repair (resets copies' unique IDs and
+  authorizes each connected pair) as a deployment step with a preview and a way back; what a
+  file opens with (global values, first window, field list order) checked before deploy; and
+  FileMaker Server 26.1.1's automatic standby switchover against the agreed way back.
+- `before-adk.md`: `GetToolDefinitions`, the released name of the tool-definitions function
+  (early 26.1 material called it `CreateToolDefinitions`).
 
 ### Added on 2026-11-29: a brief first, the users' own test, and records kept with the solution
 

@@ -44,7 +44,7 @@ On 26.0.3 or earlier these still need the workaround; on 26.1 use the native fea
 | Read and restore the current sort | Track it yourself in variables; some plug-ins can read it | `Get ( SortOrder )` (JSON) |
 | A value list from a calculation | Helper fields or relationships feeding a field-based list | Calculated value lists |
 | A button icon chosen by data | Several buttons with hide conditions | Calculated SVG icon |
-| Tool definitions for an AI model | Written by hand for each provider | `CreateToolDefinitions` from custom functions |
+| Tool definitions for an AI model | Written by hand for each provider | `GetToolDefinitions` from custom functions and their descriptions (early 26.1 material called it `CreateToolDefinitions`) |
 | A dialog that closes itself | A custom layout in a card window with a timer script | Show Custom Dialog with Close after (seconds) |
 
 Check each item's details in `claris-filemaker-pro` before relying on it; several have no Claris

@@ -45,6 +45,11 @@ developer wants the full check.
   `adk components status --json` which are present, and decide whether production needs them.
 - Every change the agent makes is a draft until reviewed: read the diff of scripts and schema
   before deploying.
+- Multi-file solutions whose files started as copies of one another: ADK 0.18 can repair file
+  access in one step, resetting each copy's unique ID and authorizing each pair of files a data
+  source connects, local or hosted. Preview it first, run it on a copy, and treat it as a
+  deployment step on production: it changes file access, so it's in the release notes and has a
+  way back.
 
 ## Before each deployment
 
@@ -62,6 +67,9 @@ writing, release notes and a changelog with the why, and the client's yes.
    production file carrying ADK's web viewer components, confirm the server version ADK's
    release notes require.
 6. Web viewer apps built (`adk deploy`) and tested in Go and WebDirect if those are used.
+   What the file opens with (global field values, the first window and its View settings, the
+   field list order), when set through ADK 0.18, checked on the copy: global values set on a
+   hosted file stay with it, so make sure no development value ships.
 7. A backup of production taken and verified, and the time of the change agreed with users.
 8. The way back written down: what to restore, and how long it takes.
 9. Release notes for users and a changelog entry, with the why; and the client's yes.
@@ -74,6 +82,8 @@ deployment deadline is a decision for the developer and the client, not a reason
 - Check the server's logs and the critical workflows straight away.
 - Record what changed, in the solution's notes script or the project's history.
 - Review again when the harness changes: a new ADK, FileMaker or model is a new contractor.
+- With a Standby Server on FileMaker Server 26.1.1, switchover can be automatic: confirm with the
+  server's owner that the agreed way back still holds when the primary changes by itself.
 
 ## Who owns what
 

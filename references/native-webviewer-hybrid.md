@@ -2,8 +2,10 @@
 
 ADK can scaffold a web viewer app inside a FileMaker solution (`adk app add`: a Vite, React,
 Tailwind and shadcn app under `webviewer-apps/`, typed from the file's layouts by `pnpm typegen`,
-talking to FileMaker through the web viewer bridge). That makes "should this be a web app?" a
-real question on every project. Answer it from the need, not the novelty.
+talking to FileMaker through the web viewer bridge). From ADK 0.18 it can also start from a
+published starter app, such as a CRM, inventory or projects app (`adk app add --template crm`,
+with a locale suffix such as `crm-de` for another language). That makes "should this be a web
+app?" a real question on every project. Answer it from the need, not the novelty.
 
 ## Contents
 - Default: native first
@@ -25,6 +27,12 @@ entry, lists, detail views, finds and reports are native work.
   dashboards, calendars and schedulers, large interactive grids, custom visualisations.
 - A user interface that must match a modern web product, or be shared with one.
 - A team that already maintains web code and will own the app.
+
+A starter app shortens the build, not the decision: it's a starting point with its own data
+shape. Use one when the need is close to what it does, then treat it as the team's own code:
+read it, cut what the users don't need, and bring it under the project's conventions. ADK
+installs and commits a starter app without prompting and doesn't change the FileMaker file; if
+it can't finish, it lists the remaining steps in a file at the project's root.
 
 ## Hybrid: the usual answer
 
