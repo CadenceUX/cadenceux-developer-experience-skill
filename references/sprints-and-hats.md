@@ -52,7 +52,8 @@ Idea → Analyst → Planner → Architect → Developer → Tester → Reviewer
 
 **QA testing comes before review.** The Reviewer judges the whole result, and part of that is
 checking the tests tested the right thing; it can't do that before the tests exist. A
-pull-request code check is not this review: it stays inside implementation.
+pull-request code check is not this review: it stays inside implementation. Claude Code's `/ship`
+is that check (`ship-and-steward.md`).
 
 ## The Orchestrator
 

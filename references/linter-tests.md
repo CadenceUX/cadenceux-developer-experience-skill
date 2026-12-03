@@ -76,6 +76,9 @@ Advice bends under pressure ("just loosen it, it's late"). A hook that blocks an
 touching both the tests (or standards, or fixtures) and the code they check enforces this
 properly: suggest one, and route building it to `cadenceux-plugin-creator`.
 
+The rule holds in Claude Code's `/ship` and `/steward` fix loops too, which fix CI failures
+without asking each time: read what they pushed (`ship-and-steward.md`).
+
 ## Keeping them honest
 
 - Rerun the passing and failing examples when ADK, FileMaker or the standards pack changes.

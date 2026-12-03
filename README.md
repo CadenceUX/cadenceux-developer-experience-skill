@@ -42,6 +42,12 @@ the why, and the client's yes.
 The agent never marks its own gate as passed, so it can't jump from a working build straight
 to production.
 
+**Knows where Claude Code's `/ship` fits.** `/ship` and `/steward` commit, open and watch a
+pull request: they end implementation, and a merged pull request isn't a deploy. Only you type
+`/ship`. Its own review is evidence for the hand-back, not the review stage. Its fix loop
+mustn't loosen a linter test to get CI green. Before its first push, scrub client material and
+check the repo is private.
+
 **Sized to the job.** A one-off change names its stage and gate in a line. Multi-step work gets
 a sprint plan and a sprint log. A project gets the full cycle.
 

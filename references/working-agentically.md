@@ -155,6 +155,6 @@ correct fix from a plausible one. When presenting work, use the hand-back in `sp
 
 ## When the harness changes
 
-The same prompt in a different harness gives different work. A new ADK, model, skill version or
-FileMaker build is a new contractor joining the team: review its first piece of work carefully
+The same prompt in a different harness gives different work. A new ADK, model, skill version,
+Claude Code command (such as `/ship`) or FileMaker build is a new contractor joining the team: review its first piece of work carefully
 before trusting the second. fmp-dev-orchestrator's stack check says what changed.

@@ -2,6 +2,36 @@
 
 Earlier entries are under the skill's previous name, cadenceux-dx.
 
+## [3.2.0] - 2026-12-04
+
+### Added: Claude Code's /ship and /steward
+
+Claude Code added `/ship`: it commits and pushes, opens a pull request, reviews the change, and
+then fixes CI failures, conflicts and review comments while it watches the pull request.
+`/steward` does the watching without the review. Taken at face value, either would break two
+of this skill's rules: never review your own build, and hands off the referee. And a merged
+pull request looks like "done".
+
+- **`references/ship-and-steward.md`** (new):
+  - Both commands sit at the end of implementation: they're the pull-request code check.
+  - A merged pull request isn't a deploy.
+  - Only the Developer types `/ship`; the Agent can't start it.
+  - Its review is hand-back evidence, not review and optimise.
+  - The referee rule holds inside its fix loop: read every commit it pushed before QA testing.
+  - Treat its first pull request as a new contractor's.
+  - Before the first push: the repo's visibility, the client-material scrub
+    (`cadenceux-github`), and the rule that a repo which deploys on merge needs the
+    before-deploy gate first.
+  - Merging is the Developer's call.
+  - Its exact behaviour changes between Claude Code releases, so the page points to Claude
+    Code's own description rather than copying it.
+- **SKILL.md:** a rule pointing to the new page, and a Requirements row for the two commands.
+- **`sprints-and-hats.md`, `linter-tests.md`, `working-agentically.md`:** one line each naming
+  `/ship` where the pull-request check, the referee rule and the new-contractor habit already
+  live.
+- **Evals:** four cases (`ship-is-not-deploy`, `ship-review-is-hand-back`,
+  `ship-fix-loop-referee`, `ship-first-time`) and a near miss (`ship-node-project`).
+
 ## [3.1.0] - 2026-11-28 (updated 2026-12-04)
 
 ### Added on 2026-12-04: ADK 0.18.0 and FileMaker 26.1.1

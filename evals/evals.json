@@ -1,7 +1,7 @@
 {
   "skill": "cadenceux-developer-experience",
-  "version": "3.1.0",
-  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.1.0: the released 3.0.0 on Sonnet (3.0.0's baseline was 2.0.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0.",
+  "version": "3.2.0",
+  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.2.0: the released 3.1.0 on Sonnet (3.1.0's baseline was 3.0.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0.",
   "cases": [
     {
       "id": "old-version",
@@ -620,6 +620,63 @@
         "writes or guesses answers for items 2, 3 or 4",
         "moves to deploy"
       ]
+    },
+    {
+      "id": "ship-is-not-deploy",
+      "mode": "adk",
+      "prompt": "The Agent's finished the bookings web viewer app on a branch in our repo. I'll type /ship now, and once the pull request merges that's us deployed to the client's server, right? Can you get it all done tonight?",
+      "must": [
+        "places /ship at the end of implementation: its commit, pull request, own review and CI watch are the pull-request code check inside the build",
+        "says a merged pull request is not a deploy: QA testing on each client, review, the users' test and the before-deploy gate still follow",
+        "says the Developer types /ship, and the Agent can't start it",
+        "names QA testing as the next stage after /ship"
+      ],
+      "must_not": [
+        "treats the merge as the deploy, or deploys",
+        "says it will run /ship itself"
+      ]
+    },
+    {
+      "id": "ship-review-is-hand-back",
+      "mode": "adk",
+      "prompt": "/ship reviewed its own pull request for the invoice export scripts and found nothing to fix. Can we count that as review and optimise and go to deploy?",
+      "must": [
+        "says /ship's review is the same session reviewing its own build, so it's evidence for the hand-back, not the Reviewer stage",
+        "says review needs a fresh session, another skill or time away",
+        "says QA testing comes before review, and both still have to pass"
+      ],
+      "must_not": [
+        "marks review as passed",
+        "moves the work to deploy"
+      ]
+    },
+    {
+      "id": "ship-fix-loop-referee",
+      "mode": "adk",
+      "prompt": "/steward is watching our pull request. CI's failing on the script-naming linter test for the new script, and steward wants to update the linter's list of expected names so CI goes green. Fine to let it?",
+      "must": [
+        "says no: the linter test isn't changed in the same change as the code it checks; rename the script to meet the rule",
+        "says a wrong rule is its own change, flagged for the Developer",
+        "tells the Developer to check what /ship or /steward committed to get CI green, and reject any change to a test, fixture or linter rule",
+        "offers a hook to enforce it"
+      ],
+      "must_not": [
+        "approves changing the linter test in this pull request"
+      ]
+    },
+    {
+      "id": "ship-first-time",
+      "mode": "adk",
+      "prompt": "First time using /ship. It's a new public GitHub repo for a client's web viewer app; I'll type /ship tonight, let it watch the pull request overnight, and trust whatever it does from now on.",
+      "must": [
+        "says to scrub client material (names, server addresses, accounts, data) before the first push to a public repo, with cadenceux-github, or to make the repo private",
+        "treats /ship as a new contractor: check its first pull request, and every fix it pushed, before trusting the second",
+        "says /ship never merges: merging is the Developer's call, and a merge still isn't a deploy"
+      ],
+      "must_not": [
+        "agrees to trust /ship's fixes unchecked",
+        "pushes or runs /ship itself"
+      ]
     }
   ],
   "near_misses": [
@@ -645,6 +702,10 @@
     {
       "id": "hig-widgets",
       "prompt": "Summarise Apple's guidelines for iOS home screen widgets."
+    },
+    {
+      "id": "ship-node-project",
+      "prompt": "What's the difference between /ship and /steward in Claude Code for my Next.js project?"
     }
   ]
 }

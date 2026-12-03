@@ -19,7 +19,7 @@ compatibility: >-
   best alongside fmp-dev-orchestrator, which selects the skills and checks the stack.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 
 # CadenceUX Developer Experience
@@ -41,6 +41,7 @@ current, is `fmp-dev-orchestrator`'s job.
 | CLI | `filemaker` (ADK, optional) | Writing the comment-only scripts that carry the project brief and changelog into the file | Any harness with a shell |
 | Path | `.cadenceux/config.json` in the FileMaker project | The project's target clients, design guidelines and interface style | Any surface with the project's files |
 | API | `developer.apple.com`, `m3.material.io`, `learn.microsoft.com`, `fluent2.microsoft.design`, `nngroup.com` (public, no key) | Checking a guideline on its live page before citing it in a UX review | Any surface that can fetch |
+| Command | Claude Code's `/ship` and `/steward` (optional) | Committing, opening and watching a pull request at the end of implementation; typed by the Developer, never started by the Agent | Claude Code |
 | Skill | `apple-design` (third-party, optional, `github.com/dickwu/apple-design-skill`) | Apple's guidelines in depth, for projects configured for Apple | Any |
 
 ## Selecting skills and checking the stack
@@ -203,6 +204,12 @@ Apply these on every task:
   with every item answered in the tester's words (`reviews.md`).
   Review comes after it, judging the whole result against the need and checking the tests
   tested the right thing. A pull-request code check stays inside implementation.
+- **/ship and /steward end implementation; they don't deploy.** Where the work is in a git
+  repo, the Developer types Claude Code's `/ship` to commit, open the pull request, check it and
+  watch CI. The Agent can't start it. Its review is the build checking itself: put it in the
+  hand-back as evidence, because it isn't review. A merged pull request isn't a deploy, and its
+  fix loop keeps hands off the referee. Read
+  [references/ship-and-steward.md](references/ship-and-steward.md) whenever either comes up.
 - **Send work back to the stage that owns the problem.** A bug goes to the Developer role, a
   design that won't work to the Architect, a plan that missed something to the Planner, a
   changed need to the Analyst. QA testing sends failures straight back without waiting for
@@ -221,7 +228,9 @@ Apply these on every task:
   with the Orchestrator calling which.
 - **Hands off the referee.** Never change a linter test, standard or fixture in the same change
   as the code it checks, even when asked. Fix the code to meet the rule; if the rule is wrong,
-  that's its own change, flagged for the Developer. Tell the Developer a hook would enforce this
+  that's its own change, flagged for the Developer. When `/ship` or `/steward` is fixing CI,
+  read every commit it pushed and send back any that touches a test, fixture or rule. Tell the
+  Developer a hook would enforce this
   better than advice, and offer one (built with `cadenceux-plugin-creator`):
   [references/linter-tests.md](references/linter-tests.md).
 - **Write it down.** The records go in the project (`docs/` by default; file names in
@@ -278,7 +287,7 @@ End every answer that used this skill with:
 
 `fmp-dev-orchestrator`'s stack check covers this skill. Without it, fetch
 `https://github.com/CadenceUX/cadenceux-developer-experience-skill/raw/main/VERSION` once per
-session and, if it's newer than 3.1.0, start the answer with:
+session and, if it's newer than 3.2.0, start the answer with:
 
 > ⚠️ **Skill update available:** this skill is v[installed]; v[latest] is at
 > https://github.com/CadenceUX/cadenceux-developer-experience-skill/releases
