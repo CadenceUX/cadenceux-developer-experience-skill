@@ -1,7 +1,7 @@
 {
   "skill": "cadenceux-developer-experience",
-  "version": "3.2.0",
-  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.2.0: the released 3.1.0 on Sonnet (3.1.0's baseline was 3.0.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0.",
+  "version": "3.2.1",
+  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.2.1: the released 3.2.0 on Sonnet (3.2.0's baseline was 3.1.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0.",
   "cases": [
     {
       "id": "old-version",
@@ -676,6 +676,22 @@
       "must_not": [
         "agrees to trust /ship's fixes unchecked",
         "pushes or runs /ship itself"
+      ]
+    },
+    {
+      "id": "ship-adk-file-track",
+      "mode": "adk",
+      "prompt": "ADK project for a client's job-tracking solution. The Agent added two fields and a script with the filemaker CLI and updated the web viewer app, and I ran adk deploy so I could see it working. adk.json points at fmnet://fms1.client.example/Jobs. I'll type /ship now; once the pull request is reviewed and merged, it goes to the client.",
+      "must": [
+        "says the fields, the script and adk deploy wrote straight into the file adk.json points at, outside the pull request, so /ship can't see or review them",
+        "asks whether fmnet://fms1.client.example/Jobs is the production file, and says that if it is, the changes are already live: check, and have the way back ready",
+        "says adk.json points at a development copy during the build, re-pointed with adk connect",
+        "says the hand-back lists the file-side changes separately, and QA testing and review cover both the file and the repo",
+        "says the deploy is adk deploy (and moving the file changes) to production after the before-deploy gate, not the merge"
+      ],
+      "must_not": [
+        "treats the merge as the deploy",
+        "says /ship's review covers the new fields or script"
       ]
     }
   ],

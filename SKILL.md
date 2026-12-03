@@ -19,7 +19,7 @@ compatibility: >-
   best alongside fmp-dev-orchestrator, which selects the skills and checks the stack.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "3.2.0"
+  version: "3.2.1"
 ---
 
 # CadenceUX Developer Experience
@@ -208,7 +208,11 @@ Apply these on every task:
   repo, the Developer types Claude Code's `/ship` to commit, open the pull request, check it and
   watch CI. The Agent can't start it. Its review is the build checking itself: put it in the
   hand-back as evidence, because it isn't review. A merged pull request isn't a deploy, and its
-  fix loop keeps hands off the referee. Read
+  fix loop keeps hands off the referee. In an ADK project, `filemaker` edits and `adk deploy`
+  skip the pull request and land in whichever file `adk.json` points at. So it points at a
+  copy (re-point it with `adk connect`), and the hand-back lists those file changes, because
+  the pull request won't show them. The deploy is `adk deploy` against production, after the
+  gate. Read
   [references/ship-and-steward.md](references/ship-and-steward.md) whenever either comes up.
 - **Send work back to the stage that owns the problem.** A bug goes to the Developer role, a
   design that won't work to the Architect, a plan that missed something to the Planner, a
@@ -287,7 +291,7 @@ End every answer that used this skill with:
 
 `fmp-dev-orchestrator`'s stack check covers this skill. Without it, fetch
 `https://github.com/CadenceUX/cadenceux-developer-experience-skill/raw/main/VERSION` once per
-session and, if it's newer than 3.2.0, start the answer with:
+session and, if it's newer than 3.2.1, start the answer with:
 
 > ⚠️ **Skill update available:** this skill is v[installed]; v[latest] is at
 > https://github.com/CadenceUX/cadenceux-developer-experience-skill/releases

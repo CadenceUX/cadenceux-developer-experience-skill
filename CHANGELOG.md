@@ -2,6 +2,30 @@
 
 Earlier entries are under the skill's previous name, cadenceux-dx.
 
+## [3.2.1] - 2026-12-04
+
+### Fixed: in an ADK project, the file doesn't go through the pull request
+
+3.2.0 said native FileMaker work "usually isn't a pull request at all". It didn't say what follows
+from that. ADK's `filemaker` edits (schema, scripts, layouts) and `adk deploy` write straight into
+whichever file `adk.json` points at. No pull request, CI or merge stands in front of them, so if
+`adk.json` points at the client's live file, the build is already in production. (Checked against
+ADK 0.18.0's own skills: `adk deploy` stores the built HTML in the file through the `filemaker`
+CLI, with nothing running in FileMaker.)
+
+- **`ship-and-steward.md`,** a new section on the repo and the file:
+  - what `/ship` covers in an ADK project, and what it can't see;
+  - `adk.json` points at a development copy during the build, re-pointed with `adk connect`;
+  - ask when a target isn't clearly a copy;
+  - a commit that re-points `adk.json` at production is a deploy risk;
+  - the hand-back lists the changes made in the file separately;
+  - GitHub CI usually can't reach the file;
+  - the deploy is `adk deploy` to production, after the before-deploy gate.
+- **SKILL.md:** the `/ship` rule says the same in one sentence.
+- **`security-deployment.md`:** "develop on a copy" now spells out what it means in an ADK
+  project.
+- **Evals:** one case, `ship-adk-file-track`.
+
 ## [3.2.0] - 2026-12-04
 
 ### Added: Claude Code's /ship and /steward

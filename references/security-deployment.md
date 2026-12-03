@@ -18,6 +18,10 @@ Development and the agent's access stay off the production server. Changes reach
 through a deliberate step (a migration, an OttoFMS deployment, or a scripted import into a
 clean clone), with a backup first and a way back.
 
+In an ADK project, "on a copy" means `adk.json` points at the copy. ADK's `filemaker` edits and
+`adk deploy` write straight into whichever file it points at, outside any pull request
+(`ship-and-steward.md`).
+
 ## The solution: accounts, privileges and secrets
 
 - Every person and every integration has its own account; no shared logins; no Guest access

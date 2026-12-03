@@ -15,8 +15,35 @@ work still needs a build hand-back, QA testing on each client, review and optimi
 test and the before-deploy gate. **A merged pull request isn't a deploy.** It's a change in the
 repo, not on the client's server. The hand-back after `/ship` names QA testing as the next stage.
 
-Native FileMaker work (schema, scripts and layouts changed in the file through ADK) usually
-isn't a pull request at all. `/ship` covers only the parts that live in the repo.
+## In an ADK project: the repo and the file
+
+ADK work moves along two separate paths, and `/ship` sees only one of them:
+
+- **The repo:** `adk.json`, `AGENTS.md`, the standards and linter tests, `webviewer-apps/`, and
+  the project records. `/ship` commits these, reviews their diff and watches CI.
+- **The file:** the `filemaker` CLI changes schema, scripts and layouts directly in the file
+  `adk.json` points at. `adk deploy` writes the built web viewer app into that same file. No
+  pull request, diff, CI or merge stands between either one and that file.
+
+So:
+
+- **During the build, `adk.json` points at a development copy.** If it points at the client's
+  live file, every `filemaker` edit and every `adk deploy` is already in production, whatever
+  state the pull request is in. Check the target before the sprint's first write. Re-point it
+  with `adk connect`. Re-pointing deploys nothing by itself, but every later edit and
+  `adk deploy` lands wherever it points. So look for a commit that points `adk.json` at
+  production when you read what `/ship` pushed, and send it back.
+- **When a target isn't clearly a copy, ask.** If it turns out to be production, say the changes
+  are live now, check them there, and have the way back ready.
+- **The hand-back lists the file-side changes separately** (fields, scripts, layouts, the
+  deployed app), because the pull request doesn't show them. QA testing and review cover both
+  the file and the repo.
+- **CI on GitHub usually can't reach the file.** It checks the app code (lint, types, build),
+  not the schema. A linter test that reads the schema runs where the file can be reached.
+- **Deploying means running `adk deploy`, and moving the file changes, against the
+  production file, after the before-deploy gate.** No merge or commit deploys anything in an
+  ADK project. The exception is a repo with a pipeline that deploys on merge (see Before the
+  first push).
 
 ## Only the Developer starts them
 
