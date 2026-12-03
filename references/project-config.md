@@ -49,7 +49,12 @@ Developer's time.
 
    Guidelines decide how the interface behaves; style decides how it looks. A client project can
    follow Fluent in the client's brand.
-4. **Who chose, and when:** recorded with the answers, so Developer Next can see whose decision
+4. **How the solution is updated,** so the copy of the project's records inside the file
+   travels the same way (`project-records.md`): new schema (the file replaced, or a copy's
+   schema deployed with production's data migrated), content the file loads from a URL or a
+   bundle (the way OttoDeploy updates itself), or both. And whether the Developer wants that
+   copy at all: it's on unless they say no.
+5. **Who chose, and when:** recorded with the answers, so Developer Next can see whose decision
    it was.
 
 ## The file
@@ -70,6 +75,11 @@ file:
   "styleSource": "docs/brand.md",
   "decidedBy": "Developer name",
   "decided": "2026-11-28",
+  "records": {
+    "inFile": true,
+    "updates": "schema",
+    "include": ["brief", "changelog"]
+  },
   "notes": "Web viewer app for bookings; staff use Windows laptops."
 }
 ```
@@ -80,6 +90,13 @@ file:
 | `guidelines` | `apple`, `google` or `microsoft` |
 | `style` | `cadenceux`, `client` or `platform` |
 | `styleSource` | With `client`: where the brand's colours, type and logo live in the project |
+| `records.inFile` | `true` (the default) or `false`: whether each release copies records into the FileMaker file |
+| `records.updates` | `schema`, `content` or `both`: how the solution is updated, which decides where the copy goes |
+| `records.updatesNote` | With `content` or `both`: how the content arrives (a URL, a bundle, a record) and what loads it |
+| `records.include` | `brief` and `changelog` by default; `decisions` if the Developer asks |
+
+A project configured before `records` existed has no such key: ask the question once, the next
+time a release is prepared, and add the answer.
 
 ## The project's own instructions
 
@@ -100,8 +117,9 @@ Once the config is written, offer to add a short section to the project's agent 
 ```markdown
 ## CadenceUX skills
 
-- Planning, sprint plans, hand-backs, QA testing, reviews, UX reviews, interface style and
-  deploys: load `cadenceux-developer-experience` first. This project's clients, design
+- Project briefs and user stories, planning, sprint plans, hand-backs, QA testing, user tests,
+  reviews, UX reviews, interface style and deploys: load `cadenceux-developer-experience`
+  first. This project's clients, design
   guidelines and style are in `.cadenceux/config.json`.
 - Which skill or tool handles a FileMaker task, and whether the stack is current: load
   `fmp-dev-orchestrator`.

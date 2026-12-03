@@ -2,7 +2,59 @@
 
 Earlier entries are under the skill's previous name, cadenceux-dx.
 
-## [3.1.0] - 2026-11-28 (updated 2026-11-28, pre-release)
+## [3.1.0] - 2026-11-28 (updated 2026-11-29, pre-release)
+
+### Added on 2026-11-29: a brief first, the users' own test, and records kept with the solution
+
+Asked for by Darrin on 29 Nov, from the fms-sweep project, which reached 0.9.50 without a brief:
+its sprint log still says the needs brief is "not written yet". Darrin also asked whether to rename
+the skill `cadenceux-fmp-adk-dx`. It keeps its name: Claude picks a skill by its description, not
+its name. "adk" would mislead, because the skill also covers FileMaker without ADK, and "dx" is
+the retired `cadenceux-dx`.
+
+- **The project brief** (`references/project-brief.md`) replaces the needs brief as the
+  Analyst's record, and works like a creative brief:
+  - background and why now, who it's for, the goal
+  - user stories, "As a…, I want…, so that…", each with acceptance tests and an ID
+  - out of scope, constraints, how success is measured, and who approves
+  - confirmed by the client before any design or build
+  - every piece of work in a sprint plan names the story it serves; work with no story goes back
+    to the Analyst
+  - a brief reconstructed after the fact for a project already under way, marked as such
+- **User testing** (`references/user-testing.md`): after QA testing, the Tester writes a test for
+  the people who'll use the solution, from the stories, in their words, with no field or script
+  names. It runs on a copy, and each piece of feedback is sorted into fix now, later or not doing.
+  The users' acceptance is a before-deploy check.
+- **Project records** (`references/project-records.md`):
+  - every record has a status: Draft, Needs approval, or Approved by whom and when. Only the
+    Developer approves, never the Agent.
+  - every reply in a project ends with a table of all the project's records, what the reply did
+    to each, and its status, so the Developer sees what's waiting on them.
+  - at each release, a copy of the brief and the changelog goes inside the FileMaker file, for
+    Developer Next. It travels the way the solution is updated: comment-only scripts in a
+    `Project records` folder for schema deploys, and the update package for solutions that load
+    their content from a URL or bundle, as OttoDeploy does. Not a table in the development copy:
+    a deploy that migrates production's data would drop its rows.
+- **Project config** asks how the solution is updated, and keeps the answer in a `records` key.
+- **Reviews** (`references/reviews.md`), decided by Darrin on 29 Nov:
+  - A brief review, a QA checklist and a user test are answered item by item, in the reviewer's
+    own words, with no Pass or Fail buttons and no item skipped.
+  - The Agent checks every answer is about its item. Empty, one-word, random or unrelated
+    answers go back to the reviewer by name, and the gate stays open.
+  - The Agent never writes a reviewer's answers, even when the Developer asks.
+  - "Approved" is the only short answer accepted. Approved answers carry forward into the next
+    round, and the reviewer can change one if the situation changes. A review is done when every
+    item reads approved.
+  - Each review is kept as its own record.
+- **Several work streams** (`project-brief.md`): each stream (a skill, the solution, running it for
+  a customer) gets its own brief and records. A brief that ships names no customer.
+- **Tried on fms-sweep** the same day: what it taught the skill is in `project-records.md`.
+
+Changed with it: SKILL.md's gates (Analyst, Planner, Tester, before deploy), the size rule, Write
+it down, Disclosure and the description; `stage-gates.md`, `sprints-and-hats.md`,
+`project-config.md` (and its instructions block) and the README. `docs/needs-brief.md` is read as
+the brief in older projects.
+
 
 A project's config, a UX review that covers more than the interface, and interface style. Asked
 for by Darrin in the fms-sweep project, where a UX review missed that the dashboard held setup

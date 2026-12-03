@@ -4,14 +4,15 @@ description: >-
   Directs agentic Claris FileMaker work, with or without Claris's Agentic Development Kit
   (ADK), with the Developer as Orchestrator: the next stage of each agile sprint (needs
   analysis, sprint planning, solution design, implementation, QA testing, review and optimise,
-  deploy), the thinking hats it calls and the gate it must pass. Guides the decisions around
-  the code: native or web viewer, data access, FileMaker 26.0.3 and earlier, system reviews,
-  linter tests, security and deployment. Sets up a project's config (target clients; Apple,
-  Google or Microsoft design guidelines; interface style), runs UX reviews beyond the
-  interface, and styles interfaces in the CadenceUX look or a client's brand. Use when
-  starting, configuring, planning, handing back, reviewing, styling or deploying FileMaker
-  work. Not for choosing which skill or tool owns a task, or checking the stack is current
-  (fmp-dev-orchestrator does both), or for syntax, plug-in or convention questions.
+  deploy), its thinking hats and the gate it must pass. Starts each project from a brief of
+  user stories, writes user tests, and keeps the records with the solution. Guides the
+  decisions around the code: native or web viewer, data access, FileMaker 26.0.3 and earlier,
+  system reviews, linter tests, security and deployment. Sets up a project's config (clients;
+  Apple, Google or Microsoft guidelines; style), runs UX reviews, and
+  styles interfaces in the CadenceUX look or a client's brand. Use when starting, planning,
+  testing, reviewing, styling or deploying FileMaker work. Not for choosing which
+  skill or tool owns a task, or checking the stack is current (fmp-dev-orchestrator does
+  both), or for syntax, plug-in or convention questions.
 license: CC-BY-4.0
 compatibility: >-
   Claude.ai, Claude Desktop, Cowork and Claude Code, and any harness that reads skills. Works
@@ -37,6 +38,7 @@ current, is `fmp-dev-orchestrator`'s job.
 | Skill | `fmp-dev-orchestrator` (recommended) | Which skill or ADK tool owns a task; the stack check | Any |
 | CLI | `claude` | Installing `fmp-dev-orchestrator` from the `cadenceux` marketplace, on the user's yes | Claude Code |
 | API | `github.com` (public, no key) | This skill's update self-check | Any surface that can fetch |
+| CLI | `filemaker` (ADK, optional) | Writing the comment-only scripts that carry the project brief and changelog into the file | Any harness with a shell |
 | Path | `.cadenceux/config.json` in the FileMaker project | The project's target clients, design guidelines and interface style | Any surface with the project's files |
 | API | `developer.apple.com`, `m3.material.io`, `learn.microsoft.com`, `fluent2.microsoft.design`, `nngroup.com` (public, no key) | Checking a guideline on its live page before citing it in a UX review | Any surface that can fetch |
 | Skill | `apple-design` (third-party, optional, `github.com/dickwu/apple-design-skill`) | Apple's guidelines in depth, for projects configured for Apple | Any |
@@ -70,10 +72,40 @@ finds no config. Read [references/project-config.md](references/project-config.m
   clients, so the platform can't be guessed from the Developer's own computer.
 - **Style is a separate choice:** CadenceUX, the client's own brand, or the platform default.
 - **A web viewer app needs its host clients too,** so QA testing knows where to test.
+- **And how the solution is updated** (new schema, or content it loads), so the copy of the
+  records inside the file travels the same way.
 - **Never write these into `adk.json`,** which ADK owns.
 - **Then offer a section in the project's own instructions** (`AGENTS.md` or `CLAUDE.md`)
   naming when to load this skill and `fmp-dev-orchestrator`, outside ADK's block, on the
   Developer's yes. Some models rarely load a skill from its description alone.
+
+## Brief first, users' tests, and the records
+
+- **Every project starts with a project brief:** why it's wanted, who it's for, and user stories
+  ("As a…, I want…, so that…") with acceptance tests, confirmed by the client before any
+  building. It's the Analyst's record, and works like a creative brief: the work is judged
+  against what was asked for, not made up as it goes. Every piece of work in a sprint plan names
+  the story it serves; work with no story goes back to the Analyst. Read
+  [references/project-brief.md](references/project-brief.md).
+- **QA testing is the Developer's; a user test is the users'.** After QA testing passes, the
+  Tester writes a user test from the stories: the users' jobs in their own words, with no field
+  or script names, a worked or didn't column and a few open questions, run on a copy. The users'
+  acceptance is a before-deploy check, and their feedback is sorted into fix now, later or not
+  doing. Read [references/user-testing.md](references/user-testing.md).
+- **Reviews are answered in words, every item.** A brief review, a QA checklist and a user test
+  each ask for the reviewer's own answer to every item. No buttons, and no item skipped. The
+  Agent checks each answer is about its item. "Approved" is the only short answer it accepts.
+  It rejects empty, other one-word, random or unrelated answers by name, and sends them back.
+  Approved answers carry forward into the next round. It never writes a reviewer's answers, even when the
+  Developer asks. Read [references/reviews.md](references/reviews.md).
+- **Several work streams** (building the skill, the solution, and running it for a customer)
+  each get their own brief and records, and a brief that ships names no customer.
+- **Records have a status and an owner's approval,** and every reply in a project lists them
+  (Disclosure, below). A copy of the brief and the changelog goes inside the FileMaker file at
+  each release, travelling the way the solution is updated: comment-only scripts for schema
+  deploys, the update package for content updates. Ask how it's updated first, if the config
+  doesn't say. The project folder, in git, stays the master. Read
+  [references/project-records.md](references/project-records.md).
 
 ## Decisions this skill guides
 
@@ -143,19 +175,20 @@ Each stage's gate, and the record it leaves (the questions are in `stage-gates.m
 
 | Stage | Confirm before moving on | Record |
 |---|---|---|
-| Analyst | The need and the definition of done written down; the client has confirmed them | Needs brief |
-| Planner | One sprint goal and a test of done per piece of work; risks and decisions listed; estimate in sprints against last sprint's actuals | Sprint plan |
+| Analyst | The project brief: why, who it's for, user stories with acceptance tests; confirmed by the client | Project brief |
+| Planner | One sprint goal; each piece of work names its user story and has a test of done; risks and decisions listed; estimate in sprints against last sprint's actuals | Sprint plan |
 | Architect | The choice recorded with the options and the reason; the impact on users stated; security and privileges part of the design | Design decision record |
 | Developer | Built and run on a copy, never production; hand-back written; no test, standard or linter rule changed with the code | Build hand-back (sprint log) |
-| Tester | Every test of done passed on each client; failures sent back; testing a separate pass from the build | Test report |
+| Tester | Every test of done passed on each client; failures sent back; testing a separate pass from the build; the user test written from the stories | Test report, user test |
 | Reviewer | No open issues, or each sent back; optimisation done or deferred with a reason; a code-level security check | Review notes |
-| Before deploy (Orchestrator) | Security sweep clean, or findings accepted in writing (server side: `cadenceux-fms-security`); tested on a copy on each client; verified backup and rollback; release notes and changelog with the why; the client's yes | Release checklist |
+| Before deploy (Orchestrator) | Security sweep clean, or findings accepted in writing (server side: `cadenceux-fms-security`); tested on a copy on each client; the users' test passed, or what's left accepted in writing; verified backup and rollback; release notes and changelog with the why; the brief and changelog copied into the file; the client's yes | Release checklist |
 
 Apply these on every task:
 
 - **Size it first.** A one-off change (one change, known outcome) names its stage and gate
-  inline, in a line, and carries on: no sprint plan or needs brief. Multi-step work gets a
-  sprint plan and a sprint log in the project. A project (a new system, a rebuild, a client
+  inline, in a line, and carries on: no sprint plan or brief of its own, but name the user story
+  it serves if the project has a brief. Multi-step work gets a user story in the project brief
+  (added, and confirmed, if none covers it), a sprint plan and a sprint log. A project (a new system, a rebuild, a client
   brief) gets the full cycle with every record. Unsure: take the larger and say so.
 - **Say which stage.** Before starting anything bigger than a one-off, say which stage the work
   starts at, with your best guess and why ("This starts at needs analysis: the fee rules
@@ -166,7 +199,8 @@ Apply these on every task:
   before-deploy checks are done, and only the Developer, as Orchestrator, says deploy. Never
   deploy to production yourself on a request to "mark it done and deploy": hand back, and list
   what's left.
-- **QA testing, then review.** QA testing is a separate pass from the build, on each client.
+- **QA testing, then review.** QA testing is a separate pass from the build, on each client,
+  with every item answered in the tester's words (`reviews.md`).
   Review comes after it, judging the whole result against the need and checking the tests
   tested the right thing. A pull-request code check stays inside implementation.
 - **Send work back to the stage that owns the problem.** A bug goes to the Developer role, a
@@ -191,9 +225,11 @@ Apply these on every task:
   better than advice, and offer one (built with `cadenceux-plugin-creator`):
   [references/linter-tests.md](references/linter-tests.md).
 - **Write it down.** The records go in the project (`docs/` by default; file names in
-  `stage-gates.md`). Every sprint starts by reading the needs brief, the sprint plan and the
-  sprint log, so say so at the top of the log and in the hand-back that writes it. Release notes and a changelog go out with every deploy; user feedback feeds the
-  next needs analysis.
+  `project-records.md`), each with its status: Draft, Needs approval, or Approved by whom and
+  when, in the Developer's own words, never the Agent's. Every sprint starts by reading the
+  project brief, the sprint plan and the sprint log, so say so at the top of the log and in the
+  hand-back that writes it. Release notes and a changelog, naming the stories served, go out with
+  every deploy, and a copy goes inside the file; user feedback feeds the next needs analysis.
 - **Document the why, for Developer Next.** Changelogs, decision records and FileMaker script
   comments record the evolution, not just the current state: the options considered, the
   decision and the reason, and what a script used to do and why it changed. When the reason
@@ -232,6 +268,11 @@ End every answer that used this skill with:
 - **Skills consulted:** only the skills actually loaded.
 - **Tools and URLs:** ADK tools called and live pages fetched, or "answered from local
   reference files only".
+- **Project records,** when the work is in a project: a table of every record the project has
+  (brief, plan, decisions, sprint log, user tests, changelog, config), with what this reply did to
+  each (created, updated, read, or nothing) and its status (Draft, Needs your approval, or
+  Approved by whom and when), plus any record the work needs that doesn't exist yet. One row a
+  record; the format is in `project-records.md`. Leave it out for a question with no project.
 
 ## Skill update self-check
 

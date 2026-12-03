@@ -3,6 +3,63 @@
 Newest first. Every sprint starts by reading `docs/plan.md` and this file.
 From sprint 3 the model changed; read sprint 3 and the CHANGELOG before the plan's goals.
 
+## Sprint 6, 2026-11-29: a brief first, the users' own test, records kept with the solution (started from: needs analysis)
+
+**Status:** Needs approval
+
+**Done:** Darrin's five items of 29 Nov, made in 3.1.0 because it hasn't shipped.
+1. The name stays (Darrin agreed): Claude picks by description; "adk" misleads, "dx" is the
+   retired skill.
+2. `references/project-brief.md`: the Analyst's record is now a project brief with user stories
+   and acceptance tests, confirmed before building; sprint work names its story.
+3. `references/project-records.md`: a status on every record, approved only by the Developer, and
+   a records table at the end of every reply in a project.
+4. `references/user-testing.md`: a user test after QA testing, from the stories, in the users'
+   words; the users' acceptance is a before-deploy check.
+5. A copy of the brief and changelog inside the FileMaker file at each release, travelling the way
+   the solution is updated. Changed during the sprint: the plan was a table, until a table's rows
+   turned out to be lost when a deploy migrates production's data. Darrin pointed out that
+   solutions like OttoDeploy update by content, so the copy goes in the update package there, and
+   in comment-only scripts for schema deploys. The config asks which.
+
+**Facts:** the validator is clean (description 1,005 characters). Five new cases, the baseline
+launched before any edit; results in `evals/results-2026-11-29-v3.1.0.md`: Opus 5 of 5, Sonnet
+5 of 5, Haiku 4 of 5 with 1 partial, against 0 of 5 before. Not verified: the other 36 cases, the
+trigger measurement after the description change, and Opus in a clean session.
+
+**Caution:** the records table ends every reply in a project. If it's noisy on small turns,
+narrow it rather than drop it: it's how approvals stay visible. The rename from needs brief to
+project brief touches the stage model that `cadenceux-academy`'s posts and deck draw on: update
+them to match.
+
+**Feelings:** projects now stop at needs analysis until a brief is confirmed, which slows the
+first day and saves the later ones. Replies get a records table at the end.
+
+**Process:** gate claimed: implementation. Next: QA testing on a real project, then review by a
+fresh session.
+
+**Tried on fms-sweep the same day (0.9.51, runner 1.0.171):**
+- A brief reconstructed from 50 versions of records, with 11 inferred stories.
+- A user test for 0.9.47 to 0.9.50.
+- The config's `records` key, set to `both`.
+- The brief and changelog shipped in the runner bundle, shown on Admin > About. Darrin chose
+  that over comment-only scripts.
+
+What it taught the skill, added to `project-records.md`:
+- A product's master copy names its client, so the public build needs its own scrubbed copy.
+- Hide the records in a presentation mode.
+- Carry the records the way the solution already loads its pages.
+
+Not yet seen: the user test run by real users, and Darrin's confirmation of the brief.
+
+**Then, from Darrin's review of the fms-sweep brief:**
+- `references/reviews.md`: answers in words, every item required, unrelated answers rejected,
+  and never written by the Agent.
+- Work streams in `project-brief.md`, and this skill's own `docs/project-brief.md`
+  (reconstructed, Needs approval).
+- Two cases, `review-fill-in` and `review-reject`. Haiku and Sonnet pass both. The version before
+  this change passes `review-fill-in` too, mostly, so that case barely tells the two apart.
+
 ## Sprint 5, 2026-11-28: QA testing, then the fixes it sent back (started from: QA testing)
 
 **Done:** QA testing of 3.1.0 with `fmp-dev-orchestrator` 4.1.0 (`docs/test-report-2026-11-28-v3.1.0.md`),

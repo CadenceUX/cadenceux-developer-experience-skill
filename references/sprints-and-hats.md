@@ -43,11 +43,11 @@ Idea → Analyst → Planner → Architect → Developer → Tester → Reviewer
 
 | Role | Stage | What it does | Usually worn by |
 |---|---|---|---|
-| **Analyst** | Needs analysis | The need, the people, what done looks like; in later sprints, whether the need still holds | The Developer, with the Agent asking and drafting |
+| **Analyst** | Needs analysis | The project brief: why, who it's for, user stories with acceptance tests, what's out of scope, how success is measured; in later sprints, whether the need still holds | The Developer, with the Agent asking and drafting |
 | **Planner** | Sprint planning | One sprint goal, the work in and out, a test of done for each piece, risks, the estimate | The Developer, with the Agent drafting |
 | **Architect** | Solution design | The options and their costs; schema, where logic lives, native or web viewer; security and privileges; what users will have to unlearn | The Developer decides; the Agent offers options |
 | **Developer** | Implementation | Makes the change on a copy, with a pull-request code check inside the build where there's a repo | Mostly the Agent |
-| **Tester** | QA testing | Tests every test of done, on each client, with real-looking data, as a separate pass from the build | The Agent runs tests; the Developer judges whether they're enough |
+| **Tester** | QA testing | Tests every test of done, on each client, with real-looking data, as a separate pass from the build; writes the user test for the people who'll use it | The Agent runs tests; the Developer judges whether they're enough |
 | **Reviewer** | Review and optimise | Judges the whole result against the need: the code, the tests, the UI and the UX; checks the tests tested the right thing; optimises | The Developer, with the Agent preparing it from a fresh context |
 
 **QA testing comes before review.** The Reviewer judges the whole result, and part of that is
@@ -181,6 +181,7 @@ Say which is which when explaining the model, so nobody mistakes CadenceUX's cho
   group.
 - Agile sprints: sprint planning, QA testing, sprint review, then deploy or another sprint.
 - Backlog refinement before each sprint.
+- User stories with acceptance tests, and user acceptance testing before release.
 - A pull-request code check inside the build.
 - In Scrum, a sprint is a fixed time box: rework found in testing or review is done inside it,
   until the work meets the definition of done. An optimisation is a change of its own, rerun

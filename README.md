@@ -35,14 +35,27 @@ skill. After review you decide: another sprint, starting from the stage that own
 Six development roles plus de Bono's six thinking hats make the twelve hats.
 
 **Gates at every stage.** Each stage has questions to ask, things that must be true before the
-work moves on, and a record it leaves (needs brief, sprint plan, design decision record, build
-hand-back, test report, review notes). Before deploy: a security sweep, testing on a copy on
-each client, a verified backup and rollback, release notes with the why, and the client's yes.
+work moves on, and a record it leaves (project brief, sprint plan, design decision record, build
+hand-back, test report and user test, review notes). Before deploy: a security sweep, testing on
+a copy on each client, the users' own test, a verified backup and rollback, release notes with
+the why, and the client's yes.
 The agent never marks its own gate as passed, so it can't jump from a working build straight
 to production.
 
 **Sized to the job.** A one-off change names its stage and gate in a line. Multi-step work gets
 a sprint plan and a sprint log. A project gets the full cycle.
+
+**A brief before building.** Every project starts with a project brief: why it's wanted, who
+it's for, and user stories with acceptance tests, confirmed by the client, the way a creative
+brief comes before design. Every piece of work names the story it serves.
+
+**Tests for the users too.** After QA testing, the users get their own test, written from the
+stories in their words, and their acceptance is checked before deploy.
+
+**Records you can approve, kept with the solution.** Every record carries its status, and every
+reply lists them all, so you can see what's waiting on you. A copy of the brief and the
+changelog goes inside the FileMaker file at each release, so Developer Next can read why it
+changed even with only the .fmp12.
 
 **One person or a team.** On your own: change hats when you change stage, write the hand-back
 even to yourself, and never review your own build. In a team: wear your stage's hats, borrow a
