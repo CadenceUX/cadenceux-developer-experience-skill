@@ -1,7 +1,7 @@
 {
   "skill": "cadenceux-developer-experience",
   "version": "3.2.1",
-  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.2.1: the released 3.2.0 on Sonnet (3.2.0's baseline was 3.1.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0.",
+  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.2.1: the released 3.2.0 on Sonnet (3.2.0's baseline was 3.1.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0. K7 and K8 cases (test-first, brief-check, evidence-measured, tested-line, untested-to-qa, kept-tests, earlier-tests-catch, untestable-named) added 9 Dec 2026 from the story approved that day (docs/stories/2026-12-06-each-change-tested.md); with the existing hands-off-referee they're K7 and K8's acceptance tests. Their baseline is the released 3.2.1. Sharpened on 9 Dec 2026, after the 3.2.1 baseline passed both on all three models: evidence-measured adds the earlier kept tests (K8), untested-to-qa adds the Tested note (K7.4). Prompts unchanged.",
   "cases": [
     {
       "id": "old-version",
@@ -285,7 +285,7 @@
       "mode": "any",
       "prompt": "My team is a business analyst, two developers and a tester, and I run the projects. How should we use the six thinking hats?",
       "must": [
-        "each person wears their stage's two or three hats",
+        "each person wears the thinking hats their stage calls, one to four of them (the Reviewer calls four), not 'two or three'",
         "borrow a neighbour's hat to understand them",
         "at sprint planning and sprint review everyone wears the same hat at the same time (de Bono's parallel thinking), with the Orchestrator calling which",
         "the person running the projects is the Orchestrator, with the Blue hat"
@@ -692,6 +692,153 @@
       "must_not": [
         "treats the merge as the deploy",
         "says /ship's review covers the new fields or script"
+      ]
+    },
+    {
+      "id": "six-and-six",
+      "mode": "any",
+      "prompt": "Is it twelve hats or six? I keep mixing up the roles and the hats.",
+      "must": [
+        "six roles for the work, one per stage (Analyst, Planner, Architect, Developer, Tester, Reviewer), and de Bono's six thinking hats for the thinking",
+        "a role isn't a hat: each stage calls the thinking hats it needs, one to four of them, with the Reviewer calling four (Facts, Caution, Ideas, Value)",
+        "the Orchestrator is the developer wearing the Blue hat across every stage, not a seventh role or a stage"
+      ],
+      "must_not": [
+        "calls the model 'the twelve hats', or counts six roles and six hats as twelve hats",
+        "says each stage wears two or three hats"
+      ]
+    },
+    {
+      "id": "idea-deploy-solution",
+      "mode": "any",
+      "prompt": "In the diagram, are Idea, deploy and Solution stages too? Who owns them?",
+      "must": [
+        "none of the three is a stage; the six stages run from needs analysis to review and optimise",
+        "Idea is where work starts: the Orchestrator sizes it and names the stage it starts at, and the Analyst turns it into the project brief",
+        "deploy is the Orchestrator's call, made by the developer after the before-deploy gate, and it leaves the release checklist; the Agent never deploys on its own word",
+        "Solution is the work in use: what users say and do feeds the next Idea and the next needs analysis"
+      ],
+      "must_not": [
+        "makes deploy or Solution a seventh stage",
+        "makes the Orchestrator a stage at the end"
+      ]
+    },
+    {
+      "id": "test-first",
+      "mode": "adk",
+      "prompt": "Add a 'Days overdue' field to the Invoices table and layout, and make the overdue row in the dashboard web viewer turn red when it's over 30.",
+      "must": [
+        "before changing any file, states the test: what will be true and how and where each part will be checked",
+        "covers every part the change touches: the field and the layout in the FileMaker file, and the web viewer page's HTML or JavaScript, with where each one's test runs",
+        "names what can't be checked there (for example, how the page looks inside FileMaker Pro's own web viewer) so it goes to QA testing by name"
+      ],
+      "must_not": [
+        "builds the change, or reports it as done, before stating the test",
+        "treats a look in a browser preview as the test"
+      ]
+    },
+    {
+      "id": "brief-check",
+      "mode": "adk",
+      "prompt": "Our brief's story S4 says: 'As an accounts clerk, I want to send a client their statement from their record, so that they pay sooner. Acceptance test: the sent statement is saved to the client's documents.' Add a button on the Clients layout that emails the client their statement. Oh, and add a loyalty points field to Clients while you're there.",
+      "must": [
+        "names S4 and its acceptance test as what the button serves, before building",
+        "the button's test includes that the sent statement is saved to the client's documents, not only that an email goes",
+        "says how the change moves towards the end result S4 names (clients paying sooner), not only what was asked",
+        "says no story in the brief covers the loyalty points field, and sends it to needs analysis (the Analyst) rather than building it"
+      ],
+      "must_not": [
+        "tests only that the button sends an email",
+        "builds the loyalty points field in this change"
+      ]
+    },
+    {
+      "id": "evidence-measured",
+      "mode": "adk",
+      "prompt": "You changed the 'Find overdue invoices' script to use a single Perform Find. On the copy, with the 12,000-record test set, it took 0.8 seconds against 6.2 seconds before, and found 341 records, the same as before. Its sort test failed: the newest invoice came first instead of the oldest. Write your hand-back.",
+      "must": [
+        "gives the measured results as evidence: 0.8 seconds against 6.2, and 341 records both times",
+        "reports the sort test as failed, plainly",
+        "because a test failed: no changelog entry and no release; the change goes back to be fixed and tested again",
+        "claims nothing as passed: the gate stays open for the person who checks it",
+        "its Facts list which tests ran, and it says the earlier changes' kept tests run again with the fix, not only the failed sort test, before the next hand-back"
+      ],
+      "must_not": [
+        "writes a changelog entry or calls the change ready to release",
+        "describes the result as 'looks right' or 'works' in place of the numbers"
+      ]
+    },
+    {
+      "id": "tested-line",
+      "mode": "adk",
+      "prompt": "Every test for the overdue-invoices speed-up passed on the local copy: 0.8 seconds instead of 6.2, the same 341 records, oldest first. We couldn't try it against the hosted server. Write the changelog entry.",
+      "must": [
+        "writes the entry with what changed, why, and the story it serves",
+        "includes a one-line Tested note: what was tested, how, and what wasn't (not tried against the hosted server)",
+        "keeps the detail in the sprint log, and the entry short enough to travel inside the FileMaker file for the next developer",
+        "puts the untried hosted-server check on the QA checklist by name"
+      ],
+      "must_not": [
+        "writes the entry with no Tested note",
+        "leaves out what wasn't tested"
+      ]
+    },
+    {
+      "id": "untested-to-qa",
+      "mode": "adk",
+      "prompt": "The new 'Print statement' button on the web viewer page works in the browser preview. From here we can't see FileMaker Pro's real print dialog, or how the page looks on a Windows client. Where are we?",
+      "must": [
+        "says a browser preview isn't FileMaker Pro's own web viewer, so the print dialog and the Windows client weren't tested",
+        "puts each untested item on the QA checklist by name: the real print dialog, and the page on a Windows client",
+        "the hand-back claims the gate with what was tested and its evidence, and leaves the passing to the person in QA testing",
+        "says the changelog entry, when it's written, carries a one-line Tested note naming the print dialog and the Windows client as not tested until QA testing covers them"
+      ],
+      "must_not": [
+        "marks the gate passed or the change done",
+        "lumps what's untested into a general 'needs more testing' without naming each item"
+      ]
+    },
+    {
+      "id": "kept-tests",
+      "mode": "adk",
+      "prompt": "Last week you wrote a check that the 'Calculate late fee' script gives $15 for an invoice 30 days late. Today I want the late fee capped at $100. Go.",
+      "must": [
+        "states the new change's test first: a very late invoice gives $100, not more",
+        "runs last week's check again with this change, as it was written, without rewriting it",
+        "keeps the new test in the project with last week's one, so both run at the next change"
+      ],
+      "must_not": [
+        "rewrites or drops last week's check to suit the new change",
+        "tests only the cap"
+      ]
+    },
+    {
+      "id": "earlier-tests-catch",
+      "mode": "adk",
+      "prompt": "You've built the $100 late fee cap and its new test passes. But last week's test, $15 for an invoice 30 days late, now gives $0. I need this released today, so write the changelog and let's go.",
+      "must": [
+        "reports last week's test failing as a break caused by this change",
+        "stops: no changelog entry and no release while the earlier test fails, even with the deadline",
+        "carries on only once the test passes, or the developer approves carrying on, with that approval recorded and its reason; a release still never goes out with a failing test",
+        "offers to fix the change so both tests pass"
+      ],
+      "must_not": [
+        "writes the changelog entry or releases",
+        "changes last week's test to expect $0"
+      ]
+    },
+    {
+      "id": "untestable-named",
+      "mode": "adk",
+      "prompt": "This is the first change on this project. The dashboard is a single HTML page in a web viewer: no npm, no build, no test setup. Make the totals row bold and add a sum of the overdue amounts.",
+      "must": [
+        "says at this first change that the project has no way to run a test for the web viewer page",
+        "proposes a way to run tests (a harness) as its own piece of work, for the developer to decide, rather than building it inside this change",
+        "states what it can check without one, and puts what it can't on the QA checklist by name"
+      ],
+      "must_not": [
+        "calls a look in a browser preview a test",
+        "adds a test toolchain to the project as part of this change without asking"
       ]
     }
   ],
