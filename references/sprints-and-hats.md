@@ -1,4 +1,4 @@
-# Sprints and the twelve hats
+# Sprints, roles and thinking hats
 
 How the Developer and the Agent run a piece of FileMaker work together, and why. The stage
 names, the hats called at each stage and the questions they ask are the source for Darrin
@@ -23,8 +23,10 @@ FileMaker AI Agent class. The gates each stage must pass are in `stage-gates.md`
 
 - **The Developer** on its own is the person. The person is the Orchestrator.
 - **The Developer role** is the implementation stage's role, mostly worn by the Agent.
-- **The twelve hats:** six development roles (Analyst, Planner, Architect, Developer, Tester,
-  Reviewer) and de Bono's six thinking hats.
+- **Six roles and six thinking hats.** A **role** is a stage's job: Analyst, Planner, Architect,
+  Developer, Tester, Reviewer. A **thinking hat** is one of de Bono's six ways of thinking. A role
+  isn't a hat: each stage calls the one to four thinking hats it needs. Never "twelve hats",
+  which counts the roles as hats; CadenceUX's posts dropped it on 27 Nov 2026.
 - **Thinking hats, by meaning:** White **Facts**, Red **Feelings**, Black **Caution**, Yellow
   **Value**, Green **Ideas**, Blue **Process**.
 - **A sprint:** one pass round the stages, from whichever stage the work goes back to.
@@ -46,9 +48,21 @@ Idea → Analyst → Planner → Architect → Developer → Tester → Reviewer
 | **Analyst** | Needs analysis | The project brief: why, who it's for, user stories with acceptance tests, what's out of scope, how success is measured; in later sprints, whether the need still holds | The Developer, with the Agent asking and drafting |
 | **Planner** | Sprint planning | One sprint goal, the work in and out, a test of done for each piece, risks, the estimate | The Developer, with the Agent drafting |
 | **Architect** | Solution design | The options and their costs; schema, where logic lives, native or web viewer; security and privileges; what users will have to unlearn | The Developer decides; the Agent offers options |
-| **Developer** | Implementation | Makes the change on a copy, with a pull-request code check inside the build where there's a repo | Mostly the Agent |
+| **Developer** | Implementation | Makes the change on a copy, with its test stated first and run before the hand-back, and a pull-request code check inside the build where there's a repo | Mostly the Agent |
 | **Tester** | QA testing | Tests every test of done, on each client, with real-looking data, as a separate pass from the build; writes the user test for the people who'll use it | The Agent runs tests; the Developer judges whether they're enough |
 | **Reviewer** | Review and optimise | Judges the whole result against the need: the code, the tests, the UI and the UX; checks the tests tested the right thing; optimises | The Developer, with the Agent preparing it from a fresh context |
+
+**Idea, deploy and Solution aren't stages.** They sit either side of the six, as in the
+diagram:
+
+- **Idea** is where work starts: a request, an email, a note, or what users said about the last
+  release. The Orchestrator sizes it and names the stage it starts at (`stage-gates.md`); the
+  Analyst turns it into the project brief.
+- **Deploy** is the Orchestrator's call, made by the Developer after the before-deploy gate,
+  and it leaves the release checklist. The Agent recommends with each gate's evidence; it
+  never deploys on its own word.
+- **Solution** is the work in use. What users say and do with it becomes the next Idea, and the
+  next needs analysis.
 
 **QA testing comes before review.** The Reviewer judges the whole result, and part of that is
 checking the tests tested the right thing; it can't do that before the tests exist. A
@@ -138,7 +152,8 @@ release notes and, for a while, on the screen itself.
 Every hand-back to the Orchestrator, from any stage, carries four hats, in this order:
 
 1. **Facts:** what was verified, and how (evaluated on the engine, read back from the file,
-   run on which test data, on which clients), and what wasn't.
+   run on which test data, on which clients), and what wasn't. After implementation, the tests
+   that ran: the change's own and every earlier change's kept test (`stage-gates.md`).
 2. **Caution:** the riskiest part, first, before the good news, with where to look.
 3. **Feelings:** what users will notice: what will feel different, what they'll have to
    unlearn, what stays where it was.
@@ -163,8 +178,8 @@ gate; the Orchestrator confirms it.
 
 **A team:**
 
-- Wear your stage's two or three hats, and leave the rest to the people whose stage needs
-  them. A business analyst wears the Analyst's; developers the Developer role's; a tester the
+- Wear the thinking hats your stage calls (one to four: the Reviewer calls four), and leave
+  the rest to the people whose stage needs them. A business analyst wears the Analyst's; developers the Developer role's; a tester the
   Tester's.
 - Borrow a neighbour's hat to understand them. The hats stages share, such as Feelings, are
   the bridges between roles.

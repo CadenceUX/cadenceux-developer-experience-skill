@@ -35,8 +35,9 @@ tests, project records and reviews, all tried first on fms-sweep.
 
 ## The goal
 
-A FileMaker developer working with an Agent ships work that was asked for, tested by people, and
-recorded well enough that the next developer knows why.
+A FileMaker developer working with an Agent ships work that was asked for, tested by the Agent as
+it builds and by people before deploy, and recorded well enough that the next developer knows why.
+*Reworded 9 Dec 2026, with K7 and K8.*
 
 ## User stories
 
@@ -78,6 +79,24 @@ Agent's choices are ones I'd defend**.
 *From 1.x to 3.1.0.*
 **Acceptance tests:** the decision evals pass.
 
+### K7: Each change comes with its test
+As a **Developer directing an Agent**, I want **every change the Agent makes to come with its own
+test, written from my request before it builds, checked against the brief, and run before it
+reports**, so that **I get the developer testing I'd have done if I'd written the code, and my QA
+testing covers only what a person has to see**.
+*From Darrin, 6 Dec 2026; approved 9 Dec 2026. Full story: `docs/stories/2026-12-06-each-change-tested.md`.*
+**Acceptance tests:** `test-first`, `brief-check`, `evidence-measured`, `tested-line` and
+`untested-to-qa` pass.
+
+### K8: The tests are kept
+As a **Developer**, I want **each change's test kept in the project and run again with every later
+change, and the Agent to stop at a failing test until it passes or I approve carrying on**, so
+that **a change that breaks an earlier one is caught the same day, at the build, not weeks later
+in QA testing**.
+*From Darrin, 6 Dec 2026; approved 9 Dec 2026. Full story: `docs/stories/2026-12-06-each-change-tested.md`.*
+**Acceptance tests:** `kept-tests`, `earlier-tests-catch`, `hands-off-referee` and
+`untestable-named` pass.
+
 ## Out of scope
 
 - Which skill or tool owns a task, and whether the stack is current: `fmp-dev-orchestrator`.
@@ -106,3 +125,6 @@ Darrin Southern (CadenceUX).
 ## Changes
 
 - 2026-11-29: reconstructed by the Agent. Waiting for Darrin's review, every item answered.
+- 2026-12-09: K7 and K8 added and the goal reworded, from the story approved by Darrin on 9 Dec
+  2026 (`docs/reviews/2026-12-09-each-change-tested.md` and `…-round-2.md`). The rest of the brief
+  is still waiting for his review.

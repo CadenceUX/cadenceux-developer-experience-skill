@@ -32,7 +32,9 @@ The Orchestrator isn't a stage: it's the Blue hat (Process) across the whole pro
 each stage and choosing the skill and the thinking for it. That's you, and this skill is your
 skill. After review you decide: another sprint, starting from the stage that owns the problem
 (a bug, a design that won't work, a plan that missed something, a changed need), or deploy.
-Six development roles plus de Bono's six thinking hats make the twelve hats.
+Six roles for the work, one per stage, and de Bono's six thinking hats for the thinking: a
+role isn't a hat, and each stage calls the one to four hats it needs. Idea, deploy and Solution
+sit either side of the stages, and none of them is a stage.
 
 **Gates at every stage.** Each stage has questions to ask, things that must be true before the
 work moves on, and a record it leaves (project brief, sprint plan, design decision record, build

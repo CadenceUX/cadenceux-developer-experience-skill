@@ -1,7 +1,7 @@
 {
   "name": "cadenceux-developer-experience",
   "displayName": "CadenceUX Developer Experience",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "description": "The developer experience for agentic Claris FileMaker work, with or without Claris's Agentic Development Kit (ADK): directs the Developer, as Orchestrator, and the Agent through agile sprints (needs analysis, sprint planning, solution design, implementation, QA testing, review and optimise, deploy), with the thinking hats each stage calls and the gates work must pass before it deploys, and guides the decisions around the code (native or web viewer, data access, FileMaker 26.0.3 and earlier, reviews, linter tests, security and deployment), sets up a project's config (target clients; Apple, Google or Microsoft design guidelines; interface style), runs UX reviews beyond the interface, and styles interfaces in the CadenceUX look or a client's brand. Works with fmp-dev-orchestrator, which selects the skills and checks the stack. Replaces cadenceux-dx.",
   "author": {
     "name": "Darrin Southern",

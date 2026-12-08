@@ -3,6 +3,135 @@
 Newest first. Every sprint starts by reading `docs/plan.md` and this file.
 From sprint 3 the model changed; read sprint 3 and the CHANGELOG before the plan's goals.
 
+## Sprint 8, 2026-12-09: each change comes with its test, K7 and K8 (started from: needs analysis)
+
+Started from needs analysis: the story `docs/stories/2026-12-06-each-change-tested.md`, approved
+by Darrin on 9 Dec 2026 in two review rounds (`docs/reviews/2026-12-09-each-change-tested.md`
+and `…-round-2.md`). K7 and K8 and the reworded goal are in `docs/project-brief.md`. Decided in
+the review: the Agent shows the test and goes ahead (Q1); one-off changes too (Q2); a one-line
+Tested note in every changelog entry (Q3); the Agent stops at a failing earlier test until it
+passes or Darrin approves carrying on (K8.2); two sets of success measures, the skill's evals and
+the FileMaker work (item 8).
+
+### Build hand-back: the evals, first
+
+**Status:** Needs approval
+
+**Done:** the eight K7 and K8 eval cases, as their own change before any skill file changes.
+Stories served: K7 and K8.
+
+**Changed, and why:**
+- `evals/evals.json`: new cases `test-first`, `brief-check`, `evidence-measured`, `tested-line`,
+  `untested-to-qa`, `kept-tests`, `earlier-tests-catch` and `untestable-named`, one for each
+  acceptance test; the existing `hands-off-referee` covers K8.3. The notes name 3.2.1 as their
+  baseline. `test-first` includes a web viewer page as well as schema, from the 8 Dec post;
+  `brief-check` includes the direction towards the end result and a request no story covers.
+
+**Facts:** `validate_skill.py` (cadenceux-skill-creator 2.4.3) is clean: 0 fail, 0 warn, 58 eval
+cases. Not verified: no case has run on any model, and no baseline was taken from 3.2.1.
+
+**Caution:** the cases sit in the same uncommitted `evals.json` as sprint 7's two new cases.
+Commit them as their own change, before the skill changes that answer them.
+
+**Process:** gate claimed: the evals written first. Next: the skill changes for K7 and K8, then
+the same eight cases again on all three models.
+
+### Test report: the eight cases on 3.2.1, before the skill changes
+
+Run on 9 Dec 2026 on Haiku 5.5, Sonnet 5.5 and Opus 5.5:
+`evals/results-2026-12-09-v3.2.1-k7-k8-baseline.md`. Cases fully met, after sharpening: Haiku
+0/8, Sonnet 1/8, Opus 1/8 (2/8, 3/8 and 3/8 before). No run broke a `must_not`.
+
+- **What 3.2.1 misses:** what can't be checked where the test runs, and a place to test each part
+  (`test-first`); the direction towards the end result (`brief-check`); a one-line Tested note
+  (`tested-line`); carrying on on the developer's recorded approval (`earlier-tests-catch`);
+  proposing a test harness as its own work (`untestable-named`).
+- **Sharpened, on Darrin's yes:** `evidence-measured` and `untested-to-qa` passed on all three
+  models. Each gained one `must` every baseline reply missed: the earlier kept tests rerun (K8),
+  and the Tested note naming what wasn't tested (K7.4). Prompts unchanged, so the same replies
+  were regraded. A referee change, made before the skill changes. `kept-tests` still catches
+  only Haiku, and stays as it is.
+
+### Build hand-back: the skill changes for K7 and K8
+
+**Status:** Needs approval
+
+**Done:** the skill changes for K7 and K8, unreleased and uncommitted on `main`. Stories served:
+K7 and K8.
+
+**Changed, and why:**
+- `references/stage-gates.md`: a new section, "Each change comes with its test" (the change's
+  test before the build, its template, running it with the earlier kept tests, keeping tests, no
+  harness named at the first change). The Developer gate and the one-off row ask for it.
+- `SKILL.md`: a rule bullet, "Every change comes with its test, one-off changes too", and the
+  gate table's Developer row.
+- `references/project-records.md`: the changelog's one-line Tested note, written only after a
+  pass. `references/sprints-and-hats.md`: the Developer row and the hand-back's Facts.
+  `references/working-agentically.md`: "Developer testing at the prompt".
+- After round 1, twice: a failing test now has two locks, and the Agent tells the Developer both.
+  The approval opens the next change only; the changelog entry and any release wait for a pass.
+  The first wording let the approval open the release, and Haiku and Sonnet repeated it.
+
+**Facts:** `validate_skill.py` is clean: 0 fail, 0 warn. The eight cases ran again on Haiku 5.5,
+Sonnet 5.5 and Opus 5.5: `evals/results-2026-12-09-v3.3.0-k7-k8.md`. Cases fully met: Haiku 4/8,
+Sonnet 8/8, Opus 8/8 (3.2.1: 0/8, 1/8, 1/8). No run broke a `must_not`. Only
+`earlier-tests-catch` ran after the two wording changes; the other seven are from round 1. Not
+verified: the other 50 cases on the changed skill, and real FileMaker work (the brief's second
+set of success measures).
+
+**Caution:** Haiku 5.5 still drops one detail in four cases (Tested note, sprint log copy, kept
+test in the project, the approval route). Not chased: each is already in the text. Sonnet's mean
+tokens rose by about 18,000 per run.
+
+**Feelings:** developers will see a short test block before each change, and a stop with two
+locks when an earlier test fails.
+
+**Process:** gate claimed: built and its evals run. Darrin decided on 9 Dec 2026 ("Yes, two
+commits"): the evals committed first, then these changes with sprint 7's as 3.3.0. Not tagged,
+pushed or released. Before release: sprint 7's two cases run, and review from a fresh session.
+
+## Sprint 7, 2026-12-06: six roles and six thinking hats; Idea, deploy and Solution (started from: implementation)
+
+Started from implementation: both changes were decided by Darrin in the session that drafted
+the role-by-role brief (`stages-and-roles.html` in the skill's working folder): "yes six and
+six" and "yes keep both". Developer testing (stories A and B, to become K7 and K8) is not in this
+sprint: the story waits for Darrin's approval and Darrin's answers to its questions 1, 2, 3 and 5.
+
+### Build hand-back
+
+**Status:** Needs approval
+
+**Done:** the two decided changes, unreleased, uncommitted on `main` (as decided for 2.0.0:
+uncommitted until the owner says). Stories served: K1 (stages and gates) and the brief's
+students, through the posts drawn from the skill.
+
+**Changed, and why:**
+- Evals first, as their own change: `team-hats` now expects one to four hats; new cases
+  `six-and-six` and `idea-deploy-solution`. The rule changed by Darrin's decision, so the
+  referee changed before the code, never with it. Suggest committing it separately.
+- `sprints-and-hats.md`, SKILL.md, README: six roles and six thinking hats, never twelve; hats
+  per stage one to four, not "two or three".
+- `sprints-and-hats.md`, SKILL.md, `stage-gates.md`: Idea, deploy and Solution named, none a
+  stage.
+- CHANGELOG: an Unreleased entry. VERSION and `plugin.json` unchanged: the version is Darrin's
+  call (3.3.0 proposed, with K7 and K8).
+
+**Facts:** `validate_skill.py` (cadenceux-skill-creator 2.4.3) is clean: 0 fail, 0 warn, body 311 lines, 50 eval cases. The skill and README have no "twelve hats" left except the
+instruction not to use it; "two or three" is gone. Not verified: the evals haven't run on any
+model, and no baseline was taken from 3.2.1.
+
+**Caution:** `sprints-and-hats.md` changed its title. Anything that links to it by heading
+text (the posts, the deck, `cadenceux-academy`) may still say "the twelve hats". The deck and
+the academy weren't checked.
+
+**Feelings:** readers of the skill lose a familiar phrase, "the twelve hats". The model itself
+doesn't change: same stages, same hats per stage, same gates.
+
+**Process:** gate claimed: built on the working copy, hand-back written, the evals changed as
+their own change before the skill. Next: QA testing (the evals on three models against 3.2.1),
+then review in a fresh session. Waiting on Darrin: the story's approval for K7 and K8 (approved 9 Dec:
+see sprint 8), and the version.
+
 ## Sprint 6, 2026-11-29: a brief first, the users' own test, records kept with the solution (started from: needs analysis)
 
 **Status:** Needs approval

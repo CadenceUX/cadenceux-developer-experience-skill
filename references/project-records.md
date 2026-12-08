@@ -26,7 +26,7 @@ the copy inside the file comes up: the file's copy is never the master.
 | Build hand-back, test report, review notes | `docs/sprint-log.md`, one entry per sprint, newest first | Developer, Tester, Reviewer |
 | User test | `docs/user-test-[version or sprint].md` (`user-testing.md`) | Tester, then the users |
 | Release checklist | `docs/release-checklist.md`, one per deploy, newest first | Orchestrator |
-| Changelog | `CHANGELOG.md` at the project root, newest first, with the why and the stories served | Orchestrator, at each release |
+| Changelog | `CHANGELOG.md` at the project root, newest first, with the why, the stories served, and a one-line Tested note: what was tested, how, and what wasn't. Written only after the tests pass; the detail stays in the sprint log (`stage-gates.md`) | Orchestrator, at each release |
 | Project config | `.cadenceux/config.json` (`project-config.md`) | Orchestrator |
 | Reviews | `docs/reviews/[date]-[what].md`: each review in the reviewer's own words (`reviews.md`) | Whoever reviews |
 

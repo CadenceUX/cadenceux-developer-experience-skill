@@ -9,6 +9,7 @@ the Agent is confident.
 - How a gate works
 - How much of this a job needs
 - The gates
+- Each change comes with its test
 - Before deploy
 - Where the records go
 - What's standard practice and what's CadenceUX's own
@@ -31,7 +32,7 @@ Size the work before starting, and say which size it is:
 
 | Size | What it is | What it gets |
 |---|---|---|
-| **One-off change** | One change with a known outcome, done in one go: rename a button, add a field to a layout, fix one script step | Name the stage and its gate inline, in a line ("Implementation: one button label. Gate: done on the copy, nothing else on the layout moved; hand-back below"). A short hand-back. No sprint plan, brief or sprint log of its own; name the user story it serves, if the project has a brief |
+| **One-off change** | One change with a known outcome, done in one go: rename a button, add a field to a layout, fix one script step | Name the stage and its gate inline, in a line ("Implementation: one button label. Gate: done on the copy, nothing else on the layout moved; hand-back below"). A short hand-back, with the change's test and its result. No sprint plan, brief or sprint log of its own; name the user story it serves, if the project has a brief |
 | **Multi-step work** | Several changes towards one goal, over more than one session or hand-back: a feature, an integration | A user story in the project brief (added, and confirmed, if none covers it), a sprint plan and a sprint log, a user test for the stories it touches, and each stage's gate in its hand-back |
 | **A project** | A new system, a rebuild, or anything with a client brief and several sprints | The full cycle: every stage, every gate, every record below |
 
@@ -48,7 +49,7 @@ word, but a skipped plan can't be added back after the build.
 | **Analyst** (needs analysis) | Who uses this, and what are they doing today? What problem are we solving, and how will we know it's solved? What's out of scope? In later sprints: does the need still hold? | The project brief is written: background, who it's for, the goal, user stories with acceptance tests, out of scope, constraints, how success is measured, who approves. The client has confirmed it. No design or build before then. | **Project brief** (`project-brief.md`) |
 | **Planner** (sprint planning) | What is this sprint's one goal? Which work is in, and what's left out? What could stop it, and who has to say yes? How many sprints to done, from what we know now? | One sprint goal. Each piece of work names the user story it serves (work with no story goes back to the Analyst) and has a test of done, from the story's acceptance tests. Risks and decisions listed. The estimate is in sprints, against last sprint's actuals. | **Sprint plan:** goal, work in and out, risks, estimate |
 | **Architect** (solution design) | What are the options, and what does each cost? Native, web viewer or both? Where does the logic live? What will people have to unlearn? Which privileges and data does it touch? | The choice is recorded, with the options and the reason. The impact on users is stated. Security and privileges are part of the design. | **Design decision record:** options, choice, why, what users lose |
-| **Developer** (implementation) | What could break? Is everything still where people expect it? Did the build change a test, a standard or a linter rule? (It mustn't.) | Built and run on a copy, never on production. The hand-back is written. No test, standard or linter rule changed in the same change as the code. | **Build hand-back:** in the sprint log, with what changed and why |
+| **Developer** (implementation) | What could break? Is everything still where people expect it? Did the build change a test, a standard or a linter rule? (It mustn't.) | Built and run on a copy, never on production. Each change's test was stated before the build and ran, with its evidence, and the earlier changes' kept tests ran too (below). What couldn't be tested is on the QA checklist by name. The hand-back is written. No test, standard or linter rule changed in the same change as the code. | **Build hand-back:** in the sprint log, with what changed and why, and the tests that ran |
 | **Tester** (QA testing) | Does it work for the people using it, on each client? Does it beat what they expected? What happens at the edges, with real-looking data? | Every test of done has passed on each client. Failures have gone back for rework. Testing was a separate pass from the build. The user test is written, from the stories, for the users to run. | **Test report:** cases, clients, data, results. **User test** (`user-testing.md`) |
 | **Reviewer** (review and optimise) | What was actually verified, and how? Did the tests test the right thing? Is there a simpler or faster way, in the code, the UI or the UX? Is anything exposed that shouldn't be: privileges, data, ports? Does it meet the need, or beat the brief? | No open issues, or each one sent back. Optimisation done, or deferred with a reason (an optimisation is its own change, rerun against the same tests). A code-level security check done. | **Review notes:** findings, optimisations, security, verdict |
 
@@ -56,9 +57,63 @@ A failed QA test goes straight back to the stage that owns it (usually implement
 the fix is tested again on every client before review. Review doesn't start with a test
 failing.
 
+## Each change comes with its test
+
+The developer testing a developer did by habit when writing the code by hand. With an Agent
+building, nobody does it unless the Agent does, so it comes with every change, one-off changes
+included. It doesn't replace QA testing or review: the Agent's tests are evidence in its
+hand-back, never a passed gate.
+
+**Before building.** In the first reply, before any file changes, show the change's test, then
+go ahead. Wait for the Developer's yes only when the request is unclear.
+
+```markdown
+**The change's test**
+- **Test:** what will be true when it's done, as checks with expected results.
+- **Story:** the brief's story and acceptance test it serves. No story covers it: say so, and it
+  goes to the Analyst instead of being built.
+- **Direction:** how it moves towards the story's "so that", not only what was asked.
+- **Rules touched:** decisions, standards or linter rules it touches.
+- **Where it runs:** one line for each part the change touches: tables and fields, scripts,
+  layouts, web viewer pages, JSON loaded into records, files in container fields, code outside
+  FileMaker (Python, shell).
+- **Can't be checked here:** what only a person can see, such as FileMaker Pro's own dialogs,
+  another client or a printed page. Each goes on the QA checklist by name.
+```
+
+A solution an Agent writes is more than tables, fields, layouts and scripts, so the test covers
+every part the change touches, not only the schema.
+
+**After building:**
+- Run the change's test and every earlier change's kept test, on the copy. Report measured
+  evidence (numbers, output, what was compared), not "looks right".
+- **A failing test stops the work,** whether it's this change's or an earlier one's. Report it
+  plainly, and tell the Developer both locks, even when they only asked to release:
+  - **The next change** waits until the test passes, or until the Developer approves carrying
+    on. Record that approval in the sprint log, with its reason.
+  - **The changelog entry and any release** wait for a pass, approval or not. A deadline
+    doesn't open this one: a release never goes out with a failing test.
+
+  Fix the code, never the test (hands off the referee, `linter-tests.md`).
+- **Only after a pass,** the changelog entry gets a one-line **Tested** note: what was tested,
+  how, and what wasn't (`project-records.md`). It travels inside the file with the changelog,
+  so Developer Next sees what was proven; the detail stays in the sprint log.
+- **The hand-back's Facts list every test that ran,** this change's and the earlier ones, and
+  claim the gate. What couldn't be checked is on the QA checklist by name.
+
+**Keep the tests.** Save each change's test in the project, so it runs again at the next change
+without being rewritten: a test script in the development copy, a test file in the repo, or a
+saved check with its expected result. A test that's wrong is a change of its own.
+
+**No way to run a test?** A web viewer page with no harness, say. Say so at the project's first
+change, propose a harness as its own piece of work for the Developer to decide, state what can be
+checked without one, and put the rest on the QA checklist by name. A look in a browser preview
+isn't a test.
+
 ## Before deploy
 
-The Orchestrator's gate. It asks: has every gate above been confirmed, not assumed? Has the
+The Orchestrator's gate. Deploy isn't a stage: it's the Orchestrator's call, made by the
+Developer, never the Agent. It asks: has every gate above been confirmed, not assumed? Has the
 security sweep been run on the solution and the server? Is there a verified backup, and a way
 back? Do users know what's changing?
 
@@ -104,7 +159,8 @@ Newest first. Every sprint starts by reading the project brief, the sprint plan 
 **Status:** Needs approval
 **Done:** what was built, and the user stories it serves (S1, S3).
 **Changed, and why:** each change with its reason, and the options considered.
-**Facts:** verified how, and on what. Not verified: what wasn't, plainly.
+**Facts:** verified how, and on what; the tests that ran, the earlier ones included. Not
+verified: what wasn't, plainly.
 **Caution:** the riskiest part. **Feelings:** what users will notice and have to unlearn.
 **Process:** gate claimed, and what needs a decision.
 
@@ -127,14 +183,17 @@ covered), write what's known, mark the gap, and ask; never invent the reason.
 
 ## What's standard practice and what's CadenceUX's own
 
-**Standard practice:** user stories with acceptance tests, and a brief agreed before work
+**Standard practice:** developer testing, with the test written first and run with every change;
+user stories with acceptance tests, and a brief agreed before work
 starts (as in design's creative brief); user acceptance testing before release; a definition
 of ready and a definition of done; quality gates between
 stages; architecture decision records; test reports; code review; a security review and a
 release checklist before production, with a verified backup and a way back.
 
 **CadenceUX's own:** a gate at every stage, confirmed in the hand-back before the Orchestrator
-moves the work on; the questions and the record for each stage; every piece of work naming its
+moves the work on; the questions and the record for each stage; each change's test stated before
+the build, checked against its story and direction, kept and run again; a Tested note in the
+changelog; the QA checklist built from what the Agent couldn't test; every piece of work naming its
 story; a status and an approval on every record, listed at the end of every reply; a copy of the
 brief and changelog inside the FileMaker file; the Agent never marking its
 own gate as passed; the size threshold for how much of this a job needs.

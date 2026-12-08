@@ -2,6 +2,73 @@
 
 Earlier entries are under the skill's previous name, cadenceux-dx.
 
+## [3.3.0] - 2026-12-09
+
+### Changed: six roles and six thinking hats, never twelve
+
+Darrin decided on 6 Dec 2026 ("yes six and six"): a role isn't a hat, so the skill stops
+counting six roles and six thinking hats as "the twelve hats". CadenceUX's website and the post
+"Six Thinking Hats, One Developer" made the same change on 27 Nov 2026; the skill hadn't
+followed. The old count also led to a wrong rule: "two or three hats" for each stage, when the
+stages call one to four (the Orchestrator one, the Reviewer four).
+
+- **`sprints-and-hats.md`:** retitled "Sprints, roles and thinking hats"; "Words used here"
+  defines a role and a thinking hat, and says never "twelve hats"; a team member wears the hats
+  their stage calls, one to four.
+- **SKILL.md:** the same count in the one-person-or-a-team rule, and "never twelve hats" when
+  explaining the model.
+- **README:** the same.
+
+### Added: Idea, deploy and Solution aren't stages
+
+Decided by Darrin on 6 Dec 2026 ("yes keep both"), while drafting the role-by-role brief for the
+skill and the blog series: deploy and Solution are two different things, and neither is a stage.
+
+- **`sprints-and-hats.md`:** what each one is. Idea is where work starts, sized by the
+  Orchestrator and turned into the brief by the Analyst. Deploy is the Orchestrator's call,
+  made by the Developer after the before-deploy gate. Solution is the work in use, and its
+  feedback becomes the next Idea.
+- **SKILL.md and `stage-gates.md`:** one line each.
+
+### Added: each change comes with its test (K7 and K8)
+
+From the story Darrin approved on 9 Dec 2026, in two review rounds
+(`docs/stories/2026-12-06-each-change-tested.md`; reviews in `docs/reviews/`). With an Agent
+building, the developer testing a developer did by habit went missing: on a CadenceUX project,
+six changes in a day were each checked in a preview after the build, with the changelog written
+before any test ran.
+
+- **`stage-gates.md`:** a new section, "Each change comes with its test". The change's test is
+  shown before any file changes (test, story, direction, rules touched, where each part is
+  tested, what can't be checked here) and the Agent goes ahead. After the build it runs with
+  every earlier change's kept test. A failing test puts two locks on the work, and the Agent
+  tells the Developer both: the next change waits until it passes or the Developer approves
+  carrying on, recorded with the reason; the changelog entry and any release wait for a pass,
+  approval or not. A one-line Tested note in the changelog only after a pass. Tests are kept in the project. A
+  project with no way to run a test is named at the first change, with a harness proposed as its
+  own work. The Developer gate and the one-off row ask for it.
+- **SKILL.md:** the rule, applied on every task, and the Developer gate in its table.
+- **`project-records.md`:** the changelog's Tested note.
+- **`sprints-and-hats.md`:** the Developer role states its test first; the hand-back's Facts list
+  the tests that ran, the earlier ones included.
+- **`working-agentically.md`:** "Developer testing at the prompt": why the habit went missing, and
+  why a solution an Agent writes has more to test than its schema.
+- **The skill's brief:** K7 and K8, and the goal now reads "tested by the Agent as it builds and
+  by people before deploy".
+
+### Evals (a change of their own, made before the skill's)
+
+- `team-hats`: "two or three hats" becomes one to four, following the decision above.
+- Two new cases: `six-and-six` and `idea-deploy-solution`.
+- Not yet run on any model: `six-and-six` and `idea-deploy-solution` are still to run.
+- Eight new cases for K7 and K8: `test-first`, `brief-check`, `evidence-measured`,
+  `tested-line`, `untested-to-qa`, `kept-tests`, `earlier-tests-catch` and `untestable-named`;
+  the existing `hands-off-referee` covers K8.3. Run on 3.2.1 first, on Haiku 5.5, Sonnet 5.5 and
+  Opus 5.5 (`evals/results-2026-12-09-v3.2.1-k7-k8-baseline.md`); `evidence-measured` and
+  `untested-to-qa` were then sharpened, because 3.2.1 already passed them. On this version
+  (`evals/results-2026-12-09-v3.3.0-k7-k8.md`): Haiku 5.5 4/8, Sonnet 5.5 8/8, Opus 5.5 8/8,
+  against 0/8, 1/8 and 1/8 on 3.2.1.
+
 ## [3.2.1] - 2026-12-04
 
 ### Fixed: in an ADK project, the file doesn't go through the pull request

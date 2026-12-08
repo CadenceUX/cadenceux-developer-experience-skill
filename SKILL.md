@@ -19,7 +19,7 @@ compatibility: >-
   best alongside fmp-dev-orchestrator, which selects the skills and checks the stack.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "3.2.1"
+  version: "3.3.0"
 ---
 
 # CadenceUX Developer Experience
@@ -151,10 +151,14 @@ stage's role, mostly worn by the Agent, is "the Developer role".
 **A sprint** (CadenceUX's own definition) is one pass round the stages, from whichever stage
 the work goes back to, not a fixed time box as in Scrum.
 
+Idea, deploy and Solution aren't stages: work starts as an Idea, deploy is the Orchestrator's
+call after the before-deploy gate, and what users do with the Solution becomes the next Idea.
+
 Whenever you explain the model, or where the Developer's time goes, give the six stages in the
-order above (QA testing before review), then deploy; put the Orchestrator across them as the
-Blue hat, never as a stage at the end; and mark which parts are standard practice and which are
-CadenceUX's own (the list is in `sprints-and-hats.md`).
+order above (QA testing before review), then deploy; call them six roles and six thinking
+hats, never "twelve hats" (a role isn't a hat: each stage calls one to four); put the
+Orchestrator across them as the Blue hat, never as a stage at the end; and mark which parts are
+standard practice and which are CadenceUX's own (the list is in `sprints-and-hats.md`).
 
 The thinking hats each stage calls (de Bono: the Blue hat decides which hat is worn when). By
 meaning: White Facts, Red Feelings, Black Caution, Yellow Value, Green Ideas, Blue Process.
@@ -179,7 +183,7 @@ Each stage's gate, and the record it leaves (the questions are in `stage-gates.m
 | Analyst | The project brief: why, who it's for, user stories with acceptance tests; confirmed by the client | Project brief |
 | Planner | One sprint goal; each piece of work names its user story and has a test of done; risks and decisions listed; estimate in sprints against last sprint's actuals | Sprint plan |
 | Architect | The choice recorded with the options and the reason; the impact on users stated; security and privileges part of the design | Design decision record |
-| Developer | Built and run on a copy, never production; hand-back written; no test, standard or linter rule changed with the code | Build hand-back (sprint log) |
+| Developer | Built and run on a copy, never production; each change's test stated first and run, with the earlier kept tests; what couldn't be tested on the QA checklist by name; hand-back written; no test, standard or linter rule changed with the code | Build hand-back (sprint log) |
 | Tester | Every test of done passed on each client; failures sent back; testing a separate pass from the build; the user test written from the stories | Test report, user test |
 | Reviewer | No open issues, or each sent back; optimisation done or deferred with a reason; a code-level security check | Review notes |
 | Before deploy (Orchestrator) | Security sweep clean, or findings accepted in writing (server side: `cadenceux-fms-security`); tested on a copy on each client; the users' test passed, or what's left accepted in writing; verified backup and rollback; release notes and changelog with the why; the brief and changelog copied into the file; the client's yes | Release checklist |
@@ -200,6 +204,21 @@ Apply these on every task:
   before-deploy checks are done, and only the Developer, as Orchestrator, says deploy. Never
   deploy to production yourself on a request to "mark it done and deploy": hand back, and list
   what's left.
+- **Every change comes with its test, one-off changes too.** In the first reply, before any file
+  changes, show the change's test and go ahead (wait only when the request is unclear): what will
+  be true; the brief's story and acceptance test it serves, and how it moves towards the story's
+  "so that" (no story covers it: it goes to the Analyst, unbuilt); where each part it touches is
+  tested (tables and fields, scripts, layouts, web viewer pages, JSON, container files, outside
+  code); and what can't be checked there, each item for the QA checklist by name. After the
+  build, run it and every earlier change's kept test, and report measured evidence. A failing
+  test stops the work: no next change until it passes, or the Developer approves carrying on,
+  recorded with the reason. That approval covers the next change only: the changelog entry and
+  any release still wait for a pass. Tell the Developer both when reporting it. Only after a
+  pass does the changelog entry get its one-line Tested note (what, how, what wasn't). Keep each
+  test in the project so it runs again. No way to run a test: say so at the first change and
+  propose a harness as its own work. A look in a preview isn't a test. Read
+  [references/stage-gates.md](references/stage-gates.md), "Each change comes with its test",
+  before the first change on a project.
 - **QA testing, then review.** QA testing is a separate pass from the build, on each client,
   with every item answered in the tester's words (`reviews.md`).
   Review comes after it, judging the whole result against the need and checking the tests
@@ -227,7 +246,7 @@ Apply these on every task:
   one comes up: change hats when you change stage; write the hand-back, even to yourself or the
   Agent (that's when one set of hats comes off); and never review your own build (a fresh Agent
   session, another skill or time away wears the Reviewer's hats). In a team, each person wears
-  their stage's two or three hats and borrows a neighbour's to understand them; at sprint
+  the hats their stage calls (one to four) and borrows a neighbour's to understand them; at sprint
   planning and sprint review everyone wears the same hat at once (de Bono's parallel thinking),
   with the Orchestrator calling which.
 - **Hands off the referee.** Never change a linter test, standard or fixture in the same change
@@ -291,7 +310,7 @@ End every answer that used this skill with:
 
 `fmp-dev-orchestrator`'s stack check covers this skill. Without it, fetch
 `https://github.com/CadenceUX/cadenceux-developer-experience-skill/raw/main/VERSION` once per
-session and, if it's newer than 3.2.1, start the answer with:
+session and, if it's newer than 3.3.0, start the answer with:
 
 > ⚠️ **Skill update available:** this skill is v[installed]; v[latest] is at
 > https://github.com/CadenceUX/cadenceux-developer-experience-skill/releases

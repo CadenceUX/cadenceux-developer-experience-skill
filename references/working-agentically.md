@@ -10,6 +10,7 @@ FileMaker AI Agent talk. The stages, the thinking hats and the hand-back are in
 - Knowledge delegation
 - Agentic time
 - Where the Developer's time goes: the stages
+- Developer testing at the prompt
 - Briefs: context is the currency
 - Documentation in agentic time
 - Document the why
@@ -75,7 +76,7 @@ sprint (and from which stage) or deploy. What's changed is where the Developer's
 | **Analyst** (needs analysis) | The most, on the first sprint: the need, the people, what success looks like |
 | **Planner** (sprint planning) | Short and every sprint: one goal, a test of done for each piece, the risks |
 | **Architect** (solution design) | Real time: the options, the schema, where logic lives, security, what users will unlearn |
-| **Developer** (implementation) | The thinnest: the Agent does most of the build |
+| **Developer** (implementation) | The thinnest: the Agent does most of the build, and the developer testing with it |
 | **Tester** (QA testing) | Real time, every sprint: each client, the edges, the exceptions that prove the rule |
 | **Reviewer** (review and optimise) | Real time, every sprint: the whole result against the need, then the optimisation pass |
 | **Orchestrator** (the Blue hat, across every stage) | Short but decisive: which stage next, which gate is really met; after review, another sprint (from the stage that owns the problem) or deploy |
@@ -85,6 +86,30 @@ and solution design (the need and the design before building), and leaves room f
 and review (it proposes how to test what it built, and never marks its own gate as passed).
 The years of experience count in knowing what the solution should look like and do, not in
 typing it.
+
+## Developer testing at the prompt
+
+Writing code by hand, a developer tested each piece as they went: run it, check it, fix it,
+then move on. Nobody wrote that down, because it was a habit. With an Agent building, the habit
+goes missing: the Agent builds, looks at a preview, writes the changelog and reports. The test
+is decided after the build, if at all, and isn't kept, so it can't run again.
+
+So every change, one-off changes included, comes with its test, stated in the first reply
+before any file changes, and run before the report (`stage-gates.md`, "Each change comes with
+its test"). The test checks the change against the brief's story and the direction it serves,
+not only the request.
+
+There's more to test than there used to be. A solution an Agent writes goes beyond tables,
+fields, layouts and scripts: web viewer pages in HTML and JavaScript, JSON loaded into records,
+files held in container fields, and code outside FileMaker. Each part the change touches gets a
+test, or a named item on the QA checklist.
+
+**Standard practice:** developer testing, the test written first (test-driven development), tests
+run with every change (continuous integration), and never changing a test to make it pass.
+**CadenceUX's own:** each change checked against the brief's story and direction before it's
+built; a changelog entry only after a pass, with what was and wasn't tested; the QA checklist
+built from what the Agent couldn't test; all of it at the size of one request, not only a
+sprint.
 
 ## Briefs: context is the currency
 
