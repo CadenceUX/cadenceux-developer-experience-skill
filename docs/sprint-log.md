@@ -90,6 +90,55 @@ locks when an earlier test fails.
 commits"): the evals committed first, then these changes with sprint 7's as 3.3.0. Not tagged,
 pushed or released. Before release: sprint 7's two cases run, and review from a fresh session.
 
+### Review notes: 3.3.0 from a fresh session, and the fixes
+
+**Status:** Needs approval
+
+Darrin asked for 3.3.0 to go to GitHub, then chose to run the open checks first ("Run the checks
+first"). Sprint 7's two cases ran on Haiku 5.5, Sonnet 5.5 and Opus 5.5, against 3.2.1, and a
+fresh Opus 5.5 session reviewed the whole release. Its verdict was "fix first". Darrin said "Yes,
+fix them" to four of its five items. Results: `evals/results-2026-12-09-v3.3.0-review-fixes.md`.
+
+**Done:**
+- Sprint 7's cases. 3.2.1 says "twelve hats" on every model; 3.3.0 meets `idea-deploy-solution`
+  on all three models, and `six-and-six` on Sonnet and Opus (Haiku ⚠️).
+- The evals, first, as their own change: `deploy-gate`, `size-one-off` and `evidence-measured`
+  sharpened; `evals.json` version 3.3.0. On 3.3.0 as committed, all three models send a
+  no-brief rename to the Analyst, and none puts "every test passing" on the before-deploy gate.
+- The skill: the before-deploy gate asks for every test passing, and the Story line applies if
+  the project has a brief (`SKILL.md`, `stage-gates.md`).
+- The K7/K8 results: `evidence-measured` Haiku corrected to ⚠️, so Haiku is 3/8, not 4/8. The
+  note that the other seven cases don't turn on the failing-test wording was wrong for this
+  case; it's now re-run and passes on all three.
+- CHANGELOG: the fixes, the corrected score, the evals and a Tested note.
+
+**Facts:** `validate_skill.py` is clean: 0 fail, 0 warn, 58 cases. Ten cases ran on the fixed
+skill: Haiku 5.5 6/10, Sonnet 5.5 10/10, Opus 5.5 10/10, no `must_not` broken. Not verified:
+the other 48 cases on the fixed skill, and real FileMaker work. The maintainer graded every run;
+no one else has.
+
+**Caution:** Haiku 5.5 still leaves out one detail in several cases. The story's success
+measure was the new evals passing on all three models. Darrin accepted the gap in writing on
+9 Dec 2026 ("Yes, accept it"): 3.3.0 ships with Haiku 5.5 at 6/10 on the fixed skill and 3/8 on
+K7 and K8.
+
+**Feelings:** a developer on a project with no brief now gets a one-off change built, not sent
+to the Analyst. A release checklist now shows the test-pass item by name.
+
+**Process:** gate claimed: review and optimise, with the fixes made and their evals run. Waiting
+on Darrin:
+- "one to four hats": the six stages call two to four; one is the Orchestrator's Blue hat. Keep
+  the wording or change it (an eval change first).
+
+Decided by Darrin on 9 Dec 2026, with the Haiku gap accepted: commit (evals, then skill and
+records), push, tag `v3.3.0` and release.
+
+Could fix later, from the review:
+- the README doesn't mention each change's test;
+- the rule in `SKILL.md` repeats most of `stage-gates.md`'s section;
+- stale lines in the story (14-15, 144);
+- the QA checklist has no row in `project-records.md`'s records table.
+
 ## Sprint 7, 2026-12-06: six roles and six thinking hats; Idea, deploy and Solution (started from: implementation)
 
 Started from implementation: both changes were decided by Darrin in the session that drafted

@@ -70,8 +70,9 @@ go ahead. Wait for the Developer's yes only when the request is unclear.
 ```markdown
 **The change's test**
 - **Test:** what will be true when it's done, as checks with expected results.
-- **Story:** the brief's story and acceptance test it serves. No story covers it: say so, and it
-  goes to the Analyst instead of being built.
+- **Story:** if the project has a brief, the story and acceptance test it serves. No story in
+  the brief covers it: say so, and it goes to the Analyst instead of being built. No brief: say
+  so, and name what the change is for.
 - **Direction:** how it moves towards the story's "so that", not only what was asked.
 - **Rules touched:** decisions, standards or linter rules it touches.
 - **Where it runs:** one line for each part the change touches: tables and fields, scripts,
@@ -124,6 +125,9 @@ Confirm before deploying:
   (accounts, privileges, secrets, the Agent's access) is in `security-deployment.md`; the
   server side (exposure, CVEs, logs, backups) goes to `cadenceux-fms-security`.
 - **Tested on a copy, on each client** the users have.
+- **Every change's test and kept test passing.** An approval to carry on past a failing test
+  opened the next change only; it never stands in for a pass here. Each changelog entry has its
+  Tested note.
 - **The users' test passed,** or the Developer has accepted what's left in writing, with each
   piece of feedback sorted: fix now, later (into the brief), or not doing (`user-testing.md`).
 - **A verified backup and a rollback plan:** what to restore, and how long it takes.

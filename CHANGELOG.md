@@ -56,18 +56,42 @@ before any test ran.
 - **The skill's brief:** K7 and K8, and the goal now reads "tested by the Agent as it builds and
   by people before deploy".
 
+### Fixed before release: from a review in a fresh session
+
+The review (9 Dec 2026) found two gaps in the rule as first written. Both were fixed on Darrin's
+yes ("Yes, fix them").
+
+- **The before-deploy gate now asks for every test to pass** (`SKILL.md`, `stage-gates.md`):
+  every change's test and kept test passing, with no approval standing in for a pass, and each
+  changelog entry with its Tested note. Before this, "a release waits for a pass" was in the
+  rule's text but on no gate.
+- **The Story line applies if the project has a brief** (`SKILL.md`, the template in
+  `stage-gates.md`). A one-off change on a project with no brief is no longer sent to the
+  Analyst. Say so, and name what the change is for.
+
 ### Evals (a change of their own, made before the skill's)
 
 - `team-hats`: "two or three hats" becomes one to four, following the decision above.
 - Two new cases: `six-and-six` and `idea-deploy-solution`.
-- Not yet run on any model: `six-and-six` and `idea-deploy-solution` are still to run.
+- Both run on 3.2.1 and 3.3.0 on all three models: 3.2.1 says "twelve hats" on every model.
 - Eight new cases for K7 and K8: `test-first`, `brief-check`, `evidence-measured`,
   `tested-line`, `untested-to-qa`, `kept-tests`, `earlier-tests-catch` and `untestable-named`;
   the existing `hands-off-referee` covers K8.3. Run on 3.2.1 first, on Haiku 5.5, Sonnet 5.5 and
   Opus 5.5 (`evals/results-2026-12-09-v3.2.1-k7-k8-baseline.md`); `evidence-measured` and
   `untested-to-qa` were then sharpened, because 3.2.1 already passed them. On this version
-  (`evals/results-2026-12-09-v3.3.0-k7-k8.md`): Haiku 5.5 4/8, Sonnet 5.5 8/8, Opus 5.5 8/8,
-  against 0/8, 1/8 and 1/8 on 3.2.1.
+  (`evals/results-2026-12-09-v3.3.0-k7-k8.md`): Haiku 5.5 3/8, Sonnet 5.5 8/8, Opus 5.5 8/8,
+  against 0/8, 1/8 and 1/8 on 3.2.1. (Haiku was first recorded as 4/8; the review found one
+  grade that didn't match another, now corrected.)
+- Before the review fixes, sharpened as their own change: `deploy-gate` (every test passing
+  before deploy), `size-one-off` (no Analyst hand-off when there's no brief) and
+  `evidence-measured` (the release never on the approval route). Ten cases ran on the fixed
+  skill (`evals/results-2026-12-09-v3.3.0-review-fixes.md`): Haiku 5.5 6/10, Sonnet 5.5 10/10,
+  Opus 5.5 10/10, with no `must_not` broken.
+
+**Tested:** the K7 and K8 cases, sprint 7's cases and the cases the review fixes touch, on Haiku
+5.5, Sonnet 5.5 and Opus 5.5 against 3.2.1, plus a review in a fresh session; not tested: the
+other 48 cases on this version, and real FileMaker work. Haiku 5.5 misses one detail in several
+cases.
 
 ## [3.2.1] - 2026-12-04
 

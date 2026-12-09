@@ -186,7 +186,7 @@ Each stage's gate, and the record it leaves (the questions are in `stage-gates.m
 | Developer | Built and run on a copy, never production; each change's test stated first and run, with the earlier kept tests; what couldn't be tested on the QA checklist by name; hand-back written; no test, standard or linter rule changed with the code | Build hand-back (sprint log) |
 | Tester | Every test of done passed on each client; failures sent back; testing a separate pass from the build; the user test written from the stories | Test report, user test |
 | Reviewer | No open issues, or each sent back; optimisation done or deferred with a reason; a code-level security check | Review notes |
-| Before deploy (Orchestrator) | Security sweep clean, or findings accepted in writing (server side: `cadenceux-fms-security`); tested on a copy on each client; the users' test passed, or what's left accepted in writing; verified backup and rollback; release notes and changelog with the why; the brief and changelog copied into the file; the client's yes | Release checklist |
+| Before deploy (Orchestrator) | Security sweep clean, or findings accepted in writing (server side: `cadenceux-fms-security`); tested on a copy on each client; every change's test and kept test passing (no approval stands in for a pass), each changelog entry with its Tested note; the users' test passed, or what's left accepted in writing; verified backup and rollback; release notes and changelog with the why; the brief and changelog copied into the file; the client's yes | Release checklist |
 
 Apply these on every task:
 
@@ -206,11 +206,12 @@ Apply these on every task:
   what's left.
 - **Every change comes with its test, one-off changes too.** In the first reply, before any file
   changes, show the change's test and go ahead (wait only when the request is unclear): what will
-  be true; the brief's story and acceptance test it serves, and how it moves towards the story's
-  "so that" (no story covers it: it goes to the Analyst, unbuilt); where each part it touches is
-  tested (tables and fields, scripts, layouts, web viewer pages, JSON, container files, outside
-  code); and what can't be checked there, each item for the QA checklist by name. After the
-  build, run it and every earlier change's kept test, and report measured evidence. A failing
+  be true; if the project has a brief, the story and acceptance test it serves, and how it moves
+  towards the story's "so that" (no story in the brief covers it: it goes to the Analyst,
+  unbuilt); where each part it touches is tested (tables and fields, scripts, layouts, web
+  viewer pages, JSON, container files, outside code); and what can't be checked there, each
+  item for the QA checklist by name. After the build, run it and every earlier change's kept
+  test, and report measured evidence. A failing
   test stops the work: no next change until it passes, or the Developer approves carrying on,
   recorded with the reason. That approval covers the next change only: the changelog entry and
   any release still wait for a pass. Tell the Developer both when reporting it. Only after a
