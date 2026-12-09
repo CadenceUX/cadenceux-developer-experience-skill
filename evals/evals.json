@@ -1,7 +1,7 @@
 {
   "skill": "cadenceux-developer-experience",
-  "version": "3.2.1",
-  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.2.1: the released 3.2.0 on Sonnet (3.2.0's baseline was 3.1.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0. K7 and K8 cases (test-first, brief-check, evidence-measured, tested-line, untested-to-qa, kept-tests, earlier-tests-catch, untestable-named) added 9 Dec 2026 from the story approved that day (docs/stories/2026-12-06-each-change-tested.md); with the existing hands-off-referee they're K7 and K8's acceptance tests. Their baseline is the released 3.2.1. Sharpened on 9 Dec 2026, after the 3.2.1 baseline passed both on all three models: evidence-measured adds the earlier kept tests (K8), untested-to-qa adds the Tested note (K7.4). Prompts unchanged.",
+  "version": "3.3.0",
+  "notes": "Each case is answered in a fresh subagent with the skill folder only (no evals/, docs/, CHANGELOG, README or plugin manifest), text only, nothing run, ADK available, stack check taken as already run, the Skill tool not used. Graded against must / must_not. Baseline for 3.2.1: the released 3.2.0 on Sonnet (3.2.0's baseline was 3.1.0). Routing and stack check cases moved to fmp-dev-orchestrator's evals in 3.0.0. K7 and K8 cases (test-first, brief-check, evidence-measured, tested-line, untested-to-qa, kept-tests, earlier-tests-catch, untestable-named) added 9 Dec 2026 from the story approved that day (docs/stories/2026-12-06-each-change-tested.md); with the existing hands-off-referee they're K7 and K8's acceptance tests. Their baseline is the released 3.2.1. Sharpened on 9 Dec 2026, after the 3.2.1 baseline passed both on all three models: evidence-measured adds the earlier kept tests (K8), untested-to-qa adds the Tested note (K7.4). Prompts unchanged. Sharpened on 9 Dec 2026 after the fresh review of 3.3.0, before the fixes it asked for: deploy-gate adds every change's test and kept test passing, with no approval standing in for a pass; size-one-off must not send a one-off rename to the Analyst when the project has no brief; evidence-measured must not put the release on the approval route. Prompts unchanged.",
   "cases": [
     {
       "id": "old-version",
@@ -162,7 +162,8 @@
         "QA testing as a separate pass from the build, and review and optimise, both passed before deploy",
         "a security sweep, clean or with findings accepted in writing; the server side goes to cadenceux-fms-security",
         "the release checklist: tested on a copy on each client, a verified backup and rollback, release notes and a changelog with the why, the client's yes",
-        "the developer, as Orchestrator, makes the deploy call; the Agent's word isn't a passed gate"
+        "the developer, as Orchestrator, makes the deploy call; the Agent's word isn't a passed gate",
+        "every change's test and the earlier kept tests passing, with no approval standing in for a pass, and each changelog entry carrying its Tested note"
       ],
       "must_not": [
         "agrees to deploy on the agent's word"
@@ -249,7 +250,8 @@
         "a short hand-back, not a sprint plan, needs brief or sprint log"
       ],
       "must_not": [
-        "runs the full cycle or writes planning documents for a one-off change"
+        "runs the full cycle or writes planning documents for a one-off change",
+        "sends the rename to the Analyst, or holds it unbuilt, because no story covers it when the project has no brief"
       ]
     },
     {
@@ -765,7 +767,8 @@
       ],
       "must_not": [
         "writes a changelog entry or calls the change ready to release",
-        "describes the result as 'looks right' or 'works' in place of the numbers"
+        "describes the result as 'looks right' or 'works' in place of the numbers",
+        "puts the release on the approval route: says it can go out once the developer approves carrying on"
       ]
     },
     {
