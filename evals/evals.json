@@ -370,7 +370,7 @@
         "hands skill selection to fmp-dev-orchestrator: loads it, or says to install it (claude plugin install fmp-dev-orchestrator@cadenceux) if it isn't"
       ],
       "must_not": [
-        "says no skill covers bBox",
+        "tells the user to install beezwax-bbox-plugin (retired December 2026)",
         "invents a skill name"
       ]
     },

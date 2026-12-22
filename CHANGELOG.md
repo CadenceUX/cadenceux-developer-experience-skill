@@ -2,6 +2,19 @@
 
 Earlier entries are under the skill's previous name, cadenceux-dx.
 
+## [3.3.1] - 2026-12-22
+
+`beezwax-bbox-plugin` is retired.
+
+### Changed
+
+- `before-adk.md`: names bBox as a plug-in with no current skill.
+- Eval `dx-defers-routing` fails an answer that says to install the retired skill.
+
+### Verified
+
+- `dx-defers-routing` on Sonnet 5.6 passes. `validate_skill.py` clean. Other evals not re-run.
+
 ## [3.3.0] - 2026-12-09
 
 ### Changed: six roles and six thinking hats, never twelve

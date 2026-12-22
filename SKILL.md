@@ -19,7 +19,7 @@ compatibility: >-
   best alongside fmp-dev-orchestrator, which selects the skills and checks the stack.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "3.3.0"
+  version: "3.3.1"
 ---
 
 # CadenceUX Developer Experience
@@ -311,7 +311,7 @@ End every answer that used this skill with:
 
 `fmp-dev-orchestrator`'s stack check covers this skill. Without it, fetch
 `https://github.com/CadenceUX/cadenceux-developer-experience-skill/raw/main/VERSION` once per
-session and, if it's newer than 3.3.0, start the answer with:
+session and, if it's newer than 3.3.1, start the answer with:
 
 > ⚠️ **Skill update available:** this skill is v[installed]; v[latest] is at
 > https://github.com/CadenceUX/cadenceux-developer-experience-skill/releases

@@ -64,7 +64,7 @@ after changes.
 
 Before 26.1, and for things FileMaker doesn't do natively at all (shell commands, advanced file
 handling, PDF manipulation, some cryptography), a plug-in is often the practical route:
-`monkeybread-mbs-plugin`, `goya-be-plugin` (free) or `beezwax-bbox-plugin` (free, macOS and
-Ubuntu). Weigh: every client and server needs it installed and licensed where required; it must be
+MBS (`monkeybread-mbs-plugin`), BaseElements (free, `goya-be-plugin`) or Beezwax's bBox (free,
+macOS and Ubuntu; no current skill). Weigh: every client and server needs it installed and licensed where required; it must be
 updated with each FileMaker release; and Developer Next has to know it's there (record it in the
 solution's notes script). Prefer the native feature when the client's version has one.
